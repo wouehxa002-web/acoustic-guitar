@@ -1,0 +1,16 @@
+{
+  "name": "통기타 첫걸음",
+  "short_name": "통기타",
+  "description": "처음 잡는 분도 그림 보며 소리 듣고 바로 따라 치는 통기타 연습 앱",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6EFE4",
+  "theme_color": "#4A2D1F",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
