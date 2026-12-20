@@ -4475,14 +4475,14 @@ button:active { transform: scale(0.97); }
       var combos = [];
       shapes.forEach(function (s) {
         var capo = (tRoot - s.root + 12) % 12;
-        if (capo >= 0 && capo <= 7) combos.push({ shape: s.shape, capo: capo });
+        if (capo >= 1 && capo <= 7) combos.push({ shape: s.shape, capo: capo });
       });
       var exWrap = document.getElementById("capo-examples");
       exWrap.innerHTML = "";
       if (!combos.length) {
         var empty = document.createElement("div");
         empty.className = "capo-empty";
-        empty.textContent = "이 키는 카포 0~7 안에서 쉬운 오픈 코드 조합이 마땅치 않아요. 바레 코드(F, Bm 등)를 쓰거나 카포를 1~4프렛에 끼워 주변 키로 연주해 보세요.";
+        empty.textContent = "이 키는 카포 1~7프렛으로 따라갈 수 있는 쉬운 오픈 코드 조합이 없어요. 카포 없이 원키로 치거나 바레 코드(F, Bm 등)를 활용해 보세요.";
         exWrap.appendChild(empty);
         return;
       }
@@ -4622,7 +4622,7 @@ button:active { transform: scale(0.97); }
     // Measure 1: open string 0 and fret number 3
     tabNum(76, 5, "0", "var(--sage)");
     tabNum(120, 4, "3", "var(--accent)");
-    parts.push('<text x="112" y="' + (h - 6) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle">0 = 개방현 · 3 = 5번 줄 3프렛</text>');
+    parts.push('<text x="98" y="' + (h - 6) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle">0 = 개방현, 3 = 프렛</text>');
 
     // Measure 2: stacked numbers = C chord played together
     tabNum(199, 0, "×", "var(--ink-3)");
@@ -4631,12 +4631,13 @@ button:active { transform: scale(0.97); }
     tabNum(199, 3, "2", "var(--accent)");
     tabNum(199, 4, "3", "var(--accent)");
     tabNum(199, 5, "×", "var(--ink-3)");
-    parts.push('<text x="199" y="' + (h - 6) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle">세로로 쌓임 = 함께(코드)</text>');
+    parts.push('<text x="199" y="' + (h - 6) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle">세로 = 함께(코드)</text>');
 
     // Measure 3: techniques h / p / slide
     tabNum(296, 2, "5h7", "var(--accent)");
-    tabNum(296, 4, "5p7", "var(--accent)");
-    parts.push('<text x="296" y="' + (h - 6) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle">h 해머링 · p 풀링오프 · 5/7 슬라이드</text>');
+    tabNum(296, 3, "7p5", "var(--accent)");
+    tabNum(296, 4, "5/7", "var(--accent)");
+    parts.push('<text x="296" y="' + (h - 6) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle">h · p · 5/7 연결 주법</text>');
 
     parts.push('</svg>');
     return parts.join("");
