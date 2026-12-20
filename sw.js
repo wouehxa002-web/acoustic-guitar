@@ -1,4 +1,4 @@
-const CACHE_NAME = "acoustic-guitar-v1";
+const CACHE_NAME = "acoustic-guitar-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,9 +27,42 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+function isHtmlRequest(request) {
+  if (request.mode === "navigate") return true;
+  const accept = request.headers.get("accept") || "";
+  if (accept.includes("text/html")) return true;
+  try {
+    const path = new URL(request.url).pathname;
+    return path.endsWith("/") || path.endsWith("/index.html");
+  } catch (e) {
+    return false;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const request = event.request;
+
+  // Network-first for the app page so updates arrive right away, with cache fallback offline.
+  if (isHtmlRequest(request)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match("./index.html"))
+        )
+    );
+    return;
+  }
+
+  // Cache-first for static assets (images, icons, manifest).
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(request).then((cached) => cached || fetch(request))
   );
 });
