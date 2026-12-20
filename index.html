@@ -3622,7 +3622,7 @@ button:active { transform: scale(0.97); }
   var tapReadoutEl = document.getElementById("tap-readout-val");
   function handleTapTempo() {
     var now = Date.now();
-    if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2000) tapTimes = [];
+    if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 3000) tapTimes = [];
     tapTimes.push(now);
     if (tapTimes.length > 4) tapTimes.shift();
     if (tapTimes.length >= 2) {
