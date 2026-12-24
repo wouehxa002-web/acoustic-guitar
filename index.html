@@ -1182,6 +1182,7 @@ button:active { transform: scale(0.97); }
   grid-template-columns: repeat(5, 1fr);
   gap: 2px;
 }
+/* v6: a 6th tab (연습) was added — the later v6 rule sets 6 columns */
 .tab-btn {
   font-size: 11.5px;
   padding: 0 2px;
@@ -2048,6 +2049,378 @@ button:active { transform: scale(0.97); }
   color: var(--ink-3);
   line-height: 1.5;
 }
+
+/* ===== v6 additions: Simply 스타일 따라 치기 연습 ===== */
+/* 6-column bottom tab bar (fits 360px: ~55px per tab) */
+.tabbar-inner {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+/* Mini chord diagram (SVG) used in play-along, course drill & chord tiles */
+.mini-chord-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.mini-chord-svg .mc-str { stroke: var(--ink-3); }
+.mini-chord-svg .mc-fret { stroke: var(--fret); }
+.mini-chord-svg .mc-nut { fill: var(--ink-2); }
+.mini-chord-svg .mc-mark { stroke: var(--ink-2); fill: none; }
+.mini-chord-svg .mc-x { fill: var(--ink-3); }
+.mini-chord-svg .mc-lbl, .mini-chord-svg .mc-fr {
+  fill: var(--ink-3);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* 6-step course card */
+.course-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.course-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.course-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
+.course-pct {
+  flex: 0 0 auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sage);
+  line-height: 1.2;
+}
+.course-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  margin: 12px 0 4px;
+  overflow: hidden;
+}
+.course-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--sage);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.course-count { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-bottom: 10px; }
+.course-steps { display: flex; flex-direction: column; gap: 10px; }
+.course-step {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--surface-2);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.course-step.current { border-color: var(--accent); background: var(--accent-soft); }
+.course-step-main { display: flex; align-items: flex-start; gap: 10px; }
+.course-num {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.course-step.done .course-num { background: var(--sage); border-color: var(--sage); color: #fff; }
+.course-info { flex: 1; min-width: 0; }
+.course-step-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.course-here {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 2px 7px;
+  line-height: 1.4;
+}
+.course-step-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
+.course-step-actions { display: flex; gap: 8px; margin-top: 10px; }
+.course-step-actions .btn { flex: 1; min-width: 0; min-height: 44px; padding: 6px 8px; }
+.course-drill {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.drill-chords { display: flex; gap: 8px; flex-wrap: wrap; }
+.drill-chord {
+  flex: 1 1 88px;
+  max-width: 124px;
+  min-height: 118px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  padding: 8px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+.drill-chord .mini-chord-svg { max-width: 66px; }
+.drill-chord-name {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.drill-chord.playing { border-color: var(--sage); background: var(--sage-soft); transform: translateY(-2px); }
+.drill-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.drill-hint { font-size: 12px; color: var(--ink-3); line-height: 1.4; flex: 1; min-width: 120px; }
+.drill-cycle-btn.is-on { background: var(--rosewood); color: #FFF4E4; border-color: var(--fret); }
+
+/* Play-along card */
+.pa-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pa-chip {
+  min-height: 44px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+.pa-chip small { font-weight: 600; font-size: 10px; color: var(--ink-3); }
+.pa-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pa-chip.active small { color: var(--accent-ink); opacity: 0.85; }
+.pa-stage { display: flex; align-items: stretch; gap: 10px; }
+.pa-current-wrap {
+  flex: 1.35;
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  padding: 12px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pa-label { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.pa-current-name {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+.pa-mini { width: 100%; max-width: 124px; margin-top: 4px; }
+.pa-next-wrap {
+  flex: 1;
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 12px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pa-next-name {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.pa-next-svg { width: 100%; max-width: 78px; margin-top: 4px; }
+.pa-beats { display: flex; justify-content: center; gap: 14px; margin: 14px 0 10px; }
+.pa-beat {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: transparent;
+  transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+}
+.pa-beat.down { border-color: var(--accent); }
+.pa-beat.on { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.pa-timeline { display: flex; gap: 6px; }
+.pa-tl {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 10px;
+  padding: 7px 2px 6px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+}
+.pa-tl-name {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pa-tl-bar { height: 4px; border-radius: 999px; background: var(--line); margin-top: 5px; overflow: hidden; }
+.pa-tl-bar > i { display: block; height: 100%; width: 0%; background: var(--accent); }
+.pa-tl.now { border-color: var(--accent); background: var(--accent-soft); }
+.pa-tl.now .pa-tl-name { color: var(--accent); }
+.pa-tl.done { opacity: 0.55; }
+.pa-tempo-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.pa-bpm-box { display: flex; align-items: baseline; gap: 4px; }
+.pa-bpm-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.pa-bpm-unit { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.pa-bpm-btns { display: flex; gap: 6px; }
+.pa-step-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#pa-bpm-slider { width: 100%; accent-color: var(--accent); height: 32px; margin-top: 2px; }
+.pa-bpm-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.pa-bpm-preset {
+  min-height: 40px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pa-bpm-preset.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pa-options { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 2px; }
+.pa-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pa-toggle input { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
+.pa-controls { display: flex; gap: 8px; margin-top: 8px; }
+.pa-controls .btn { flex: 1; min-height: 48px; font-size: 15px; }
+.pa-note { font-size: 12px; color: var(--ink-3); line-height: 1.5; margin-top: 10px; }
+.pa-flash { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow) !important; }
+
+/* Pitch match (음 맞혀 보기) */
+.match-sets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.match-set {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.match-set.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.match-stage {
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  padding: 14px 12px 12px;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.match-stage.ok {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+@keyframes matchPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+.match-stage.ok .match-target { color: var(--sage); animation: matchPop 0.45s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .match-stage.ok .match-target { animation: none; }
+}
+.match-dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 16px; }
+.match-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); background: transparent; }
+.match-dot.done { background: var(--sage); border-color: var(--sage); }
+.match-dot.now { border-color: var(--accent); background: var(--accent); transform: scale(1.2); }
+.match-streak { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.match-card-label { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.match-target {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 36px;
+  color: var(--accent);
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.match-target-ko { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.match-feedback { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 10px; min-height: 22px; line-height: 1.4; }
+.match-stage.ok .match-feedback { color: var(--sage); }
+.match-live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  flex-wrap: wrap;
+}
+.match-live-label { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.match-live-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.match-msg {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.match-msg.show { display: block; }
+#match-mic-toggle { width: 100%; min-height: 48px; font-size: 15px; margin-top: 12px; }
+#match-mic-toggle.listening { background: var(--rosewood); color: #FFF4E4; border: 1px solid var(--fret); }
+#match-mic-toggle:disabled { opacity: 0.55; cursor: default; }
+.match-fallback { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.match-fallback .btn { min-height: 44px; padding: 6px 8px; font-size: 13px; }
+.match-fallback #match-restart-btn { grid-column: 1 / -1; min-height: 40px; }
+.match-hint { font-size: 12px; color: var(--ink-3); line-height: 1.5; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -2073,6 +2446,9 @@ button:active { transform: scale(0.97); }
     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
     <path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z" fill="currentColor"/>
   </symbol>
+  <symbol id="glyph-practice" viewBox="0 0 24 24">
+    <path d="M3.5 20h4.5v-4.5h4.5V11H17V6.5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
 </svg>
 <div class="app">
   <header class="hero">
@@ -2085,6 +2461,7 @@ button:active { transform: scale(0.97); }
         <span class="prog-pill">기초 <strong id="prog-lessons">0/4</strong></span>
         <span class="prog-pill">코드 <strong id="prog-chords">0/12</strong></span>
         <span class="prog-pill">연습곡 <strong id="prog-songs">0/6</strong></span>
+        <span class="prog-pill">코스 <strong id="prog-course">0/6</strong></span>
       </div>
       <div class="sound-banner" id="sound-banner">
         이 화면에서는 자동 소리 재생이 꺼져 있어 그림과 박자 표시로 연습할 수 있어요.
@@ -2205,6 +2582,101 @@ button:active { transform: scale(0.97); }
       </div>
       <div class="capo-examples-title">원곡 <strong id="capo-target-name">F</strong>키로 칠 때 추천 카포 조합</div>
       <div class="capo-examples" id="capo-examples"></div>
+    </div>
+  </section>
+
+  <!-- TAB: 연습 (Simply 스타일: 6단계 코스 · 흐르는 코드 플레이어 · 음 맞혀 보기) -->
+  <section class="panel" id="panel-practice">
+    <div class="section-title">
+      <span>6단계 따라 치기 코스</span>
+      <span class="section-sub">시간 제한 없이 내 속도대로</span>
+    </div>
+    <div class="card">
+      <div class="course-head">
+        <div>
+          <div class="course-title">통기타 첫걸음 로드맵</div>
+          <div class="course-sub">1단계부터 하나씩 ▶ 시작을 눌러 따라가요. 해 본 단계는 완료 체크해 둘 수 있어요.</div>
+        </div>
+        <div class="course-pct" id="course-pct">0%</div>
+      </div>
+      <div class="course-bar" aria-hidden="true"><div class="course-bar-fill" id="course-bar-fill"></div></div>
+      <div class="course-count" id="course-count">0 / 6단계 완료</div>
+      <div class="course-steps" id="course-steps"></div>
+    </div>
+
+    <div class="section-title" id="play-along-title">
+      <span>흐르는 코드 플레이어</span>
+      <span class="section-sub">박자에 맞춰 코드가 넘어가요</span>
+    </div>
+    <div class="card" id="play-along-card">
+      <div class="pa-presets" id="pa-presets" role="group" aria-label="대표 코드 진행 선택"></div>
+      <div class="pa-stage">
+        <div class="pa-current-wrap">
+          <div class="pa-label">지금 칠 코드</div>
+          <div class="pa-current-name" id="pa-current-name">G</div>
+          <div class="pa-mini" id="pa-current-svg"></div>
+        </div>
+        <div class="pa-next-wrap">
+          <div class="pa-label">다음 코드 →</div>
+          <div class="pa-next-name" id="pa-next-name">Em</div>
+          <div class="pa-next-svg" id="pa-next-svg"></div>
+        </div>
+      </div>
+      <div class="pa-beats" id="pa-beats" aria-hidden="true">
+        <span class="pa-beat down"></span><span class="pa-beat"></span><span class="pa-beat"></span><span class="pa-beat"></span>
+      </div>
+      <div class="pa-timeline" id="pa-timeline"></div>
+
+      <div class="pa-tempo-row">
+        <div class="pa-bpm-box"><span class="pa-bpm-val" id="pa-bpm-val">60</span><span class="pa-bpm-unit">BPM</span></div>
+        <div class="pa-bpm-btns">
+          <button type="button" class="pa-step-btn" id="pa-bpm-minus" aria-label="템포 5 느리게">−</button>
+          <button type="button" class="pa-step-btn" id="pa-bpm-plus" aria-label="템포 5 빠르게">+</button>
+        </div>
+      </div>
+      <input type="range" min="45" max="120" step="1" value="60" id="pa-bpm-slider" aria-label="플레이어 템포 BPM">
+      <div class="pa-bpm-presets" id="pa-bpm-presets">
+        <button type="button" class="pa-bpm-preset" data-pa-bpm="45">아주 느리게 45</button>
+        <button type="button" class="pa-bpm-preset active" data-pa-bpm="60">천천히 60</button>
+        <button type="button" class="pa-bpm-preset" data-pa-bpm="75">보통 75</button>
+        <button type="button" class="pa-bpm-preset" data-pa-bpm="90">조금 빠르게 90</button>
+      </div>
+      <div class="pa-options">
+        <label class="pa-toggle"><input type="checkbox" id="pa-opt-click" checked><span>박자 메트로놈 소리</span></label>
+        <label class="pa-toggle"><input type="checkbox" id="pa-opt-chord" checked><span>코드 바뀔 때 소리 미리 듣기</span></label>
+      </div>
+      <div class="pa-controls">
+        <button type="button" class="btn btn-primary" id="pa-toggle">▶ 시작</button>
+        <button type="button" class="btn btn-soft" id="pa-reset">↺ 처음부터</button>
+      </div>
+      <div class="pa-note">한 코드당 4박자예요. 천천히 끊겨도 괜찮아요 — 끝없이 반복되니 내 속도대로 따라 쳐 보세요.</div>
+    </div>
+
+    <div class="section-title" id="match-title">
+      <span>음 맞혀 보기</span>
+      <span class="section-sub">마이크로 내 줄 소리를 확인해요</span>
+    </div>
+    <div class="card match-card" id="match-card">
+      <div class="match-sets" id="match-sets" role="group" aria-label="연습할 줄 세트"></div>
+      <div class="match-stage" id="match-stage">
+        <div class="match-dots" id="match-dots"></div>
+        <div class="match-card-label">목표 줄</div>
+        <div class="match-target" id="match-target">6번 줄 · E</div>
+        <div class="match-target-ko" id="match-target-ko">미 (E2 · 82.4 Hz)</div>
+        <div class="match-feedback" id="match-feedback" aria-live="polite">줄을 한 번 또렷하게 튕겨 보세요</div>
+        <div class="match-live">
+          <span class="match-live-label">들리는 음</span>
+          <span class="match-live-value" id="match-heard">—</span>
+        </div>
+      </div>
+      <div class="match-msg" id="match-msg" role="alert"></div>
+      <button type="button" class="btn btn-primary" id="match-mic-toggle" aria-pressed="false">🎤 마이크로 맞혀 보기 시작</button>
+      <div class="match-fallback">
+        <button type="button" class="btn btn-soft" id="match-ref-btn">🔊 기준음 듣기</button>
+        <button type="button" class="btn btn-soft" id="match-skip-btn">쳤어요! 다음 →</button>
+        <button type="button" class="btn btn-soft" id="match-restart-btn">↺ 처음부터 다시</button>
+      </div>
+      <div class="match-hint">목표 줄을 한 번 또렷하게 튕기면 마이크가 소리를 듣고 맞는지 알려 줘요. ±15¢ 안에 0.35초쯤 머물면 통과! 마이크가 안 되는 화면에서는 기준음 듣기와 ‘쳤어요!’ 버튼으로 똑같이 연습할 수 있어요.</div>
     </div>
   </section>
 
@@ -2425,6 +2897,10 @@ button:active { transform: scale(0.97); }
     <button class="tab-btn active" data-tab="basics">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
       <span>기초</span>
+    </button>
+    <button class="tab-btn" data-tab="practice">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-practice"></use></svg>
+      <span>연습</span>
     </button>
     <button class="tab-btn" data-tab="chords">
       <svg class="glyph" aria-hidden="true"><use href="#glyph-grid"></use></svg>
@@ -3329,6 +3805,14 @@ button:active { transform: scale(0.97); }
     document.getElementById("prog-lessons").textContent = lDone + "/" + LESSONS.length;
     document.getElementById("prog-chords").textContent = cDone + "/" + CHORDS.length;
     document.getElementById("prog-songs").textContent = sDone + "/" + SONGS.length;
+    var coursePill = document.getElementById("prog-course");
+    if (coursePill && typeof COURSE_STEPS !== "undefined" && COURSE_STEPS) {
+      var kDone = 0;
+      for (var ci = 0; ci < COURSE_STEPS.length; ci++) {
+        if (lsGet("ag_course:" + COURSE_STEPS[ci].id) === "1") kDone++;
+      }
+      coursePill.textContent = kDone + "/" + COURSE_STEPS.length;
+    }
   }
 
   // Render Tuner
@@ -3809,6 +4293,8 @@ button:active { transform: scale(0.97); }
   function startMetro() {
     stopSongPlayer();
     stopArpDemo();
+    stopPlayAlong();
+    stopDrillCycle();
     ensureAudio();
     if (metroTimer) {
       clearTimeout(metroTimer);
@@ -3980,6 +4466,8 @@ button:active { transform: scale(0.97); }
   function startArpDemo(arp) {
     stopMetro();
     stopSongPlayer();
+    stopPlayAlong();
+    stopDrillCycle();
     if (arpTimer) { clearTimeout(arpTimer); arpTimer = null; }
     stopArpDemo();
     ensureAudio();
@@ -4055,6 +4543,8 @@ button:active { transform: scale(0.97); }
     stopMetro();
     stopArpDemo();
     stopSongPlayer();
+    stopPlayAlong();
+    stopDrillCycle();
     ensureAudio();
     playingSongId = song.id;
     songBarIdx = -1;
@@ -4241,6 +4731,8 @@ button:active { transform: scale(0.97); }
   var MIC_ATTACK_RATIO = 1.8;    // RMS jump that marks a fresh pluck attack
   var MIC_ATTACK_SETTLE_MS = 120; // let the attack transient (pitch spikes ~100 ms) pass
   var MIC_STABLE_TOL = 0.03;     // consecutive frames within ±3% count as the same note
+  var micMode = "tuner";         // "tuner" (실시간 마이크 튜너) | "match" (음 맞혀 보기)
+  var tunerTargetIdx = -1;       // tuner pill selection (-1 = 자동)
   var micState = {
     listening: false,
     starting: false,
@@ -4293,6 +4785,19 @@ button:active { transform: scale(0.97); }
     if (!micMsgEl) return;
     micMsgEl.classList.remove("show");
     micMsgEl.textContent = "";
+  }
+  // Shared-mic helpers so the tuner and the pitch-match mode can both use one stream.
+  function micIdleUi() {
+    if (micMode === "match") {
+      updateMatchMicUi(false);
+    } else {
+      if (micToggleBtn) micToggleBtn.disabled = false;
+      updateMicButton(false);
+    }
+  }
+  function showMicMsgBoth(text) {
+    showMicMsg(text);
+    if (micMode === "match") showMatchMsg(text);
   }
   function setMicHint(text, stateClass) {
     if (!micHintEl) return;
@@ -4527,7 +5032,8 @@ button:active { transform: scale(0.97); }
       } else {
         micState.smoothedFreq = micState.smoothedFreq * 0.75 + med * 0.25;
       }
-      updateMicReadout(micState.smoothedFreq);
+      if (micMode === "match") updateMatchReadout(micState.smoothedFreq);
+      else updateMicReadout(micState.smoothedFreq);
     } else {
       micState.pendingFreq = 0;
       micState.pendingCount = 0;
@@ -4535,8 +5041,12 @@ button:active { transform: scale(0.97); }
         // Silent for a while: go back to the waiting state.
         micState.smoothedFreq = 0;
         micState.freqHistory = [];
-        resetMicReadout();
-        setMicHint("기타 줄을 한 번 튕겨 보세요.", "");
+        if (micMode === "match") {
+          matchSilenceReset();
+        } else {
+          resetMicReadout();
+          setMicHint("기타 줄을 한 번 튕겨 보세요.", "");
+        }
       }
     }
   }
@@ -4554,6 +5064,7 @@ button:active { transform: scale(0.97); }
       msg = "마이크를 켜지 못했어요. 실시간 마이크 튜닝은 Chrome에서 HTTPS 주소로 열 때 동작해요. 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.";
     }
     showMicMsg(msg);
+    if (micMode === "match") showMatchMsg(msg);
   }
 
   function cleanupMicAudio() {
@@ -4611,17 +5122,27 @@ button:active { transform: scale(0.97); }
     if (micTunerEl) micTunerEl.classList.remove("listening", "in-tune");
     resetMicReadout();
     setMicHint("마이크로 튜닝을 시작하고 기타 줄을 한 번 튕겨 보세요.", "");
+    updateMatchMicUi(false);
   }
 
   function startMicTuner() {
     if (!micSupported()) {
-      showMicMsg("이 화면에서는 실시간 마이크 튜닝을 쓸 수 없어요. Chrome에서 HTTPS 주소로 열면 마이크로 조율할 수 있고, 지금도 위의 기준음 버튼으로 소리를 들으며 맞출 수 있어요.");
+      showMicMsg("이 화면에서는 실시간 마이크 튜닝을 쓸 수 없어요. Chrome에서 HTTPS 주소로 열면 마이크로 조율할 수 있고, 지금도 위의 기준음 버튼으로 소리를 들이며 맞출 수 있어요.");
+      if (micMode === "match") {
+        showMatchMsg("이 화면에서는 마이크를 쓸 수 없어요. ‘기준음 듣기’로 소리를 듣고 ‘쳤어요! 다음’을 눌러 똑같이 연습할 수 있어요. Chrome 웹앱에서는 마이크로 자동 확인돼요.");
+      }
       return;
     }
     if (micState.starting || micState.listening) return;
     micState.starting = true;
     hideMicMsg();
-    if (micToggleBtn) {
+    if (micMode === "match") {
+      hideMatchMsg();
+      if (matchMicToggleBtn) {
+        matchMicToggleBtn.disabled = true;
+        matchMicToggleBtn.textContent = "마이크 연결 중...";
+      }
+    } else if (micToggleBtn) {
       micToggleBtn.disabled = true;
       micToggleBtn.textContent = "마이크 연결 중...";
     }
@@ -4643,8 +5164,7 @@ button:active { transform: scale(0.97); }
       startMicFromStream(stream);
     }).catch(function (err) {
       micState.starting = false;
-      if (micToggleBtn) micToggleBtn.disabled = false;
-      updateMicButton(false);
+      micIdleUi();
       handleMicError(err);
     });
   }
@@ -4656,9 +5176,8 @@ button:active { transform: scale(0.97); }
     if (!ctx) {
       try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
       micState.starting = false;
-      if (micToggleBtn) micToggleBtn.disabled = false;
-      updateMicButton(false);
-      showMicMsg("오디오를 시작하지 못했어요. Chrome에서 다시 열어 보시고, 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.");
+      micIdleUi();
+      showMicMsgBoth("오디오를 시작하지 못했어요. Chrome에서 다시 열어 보시고, 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.");
       return;
     }
     micState.stream = stream;
@@ -4696,9 +5215,8 @@ button:active { transform: scale(0.97); }
     } catch (e) {
       cleanupMicAudio();
       micState.starting = false;
-      if (micToggleBtn) micToggleBtn.disabled = false;
-      updateMicButton(false);
-      showMicMsg("마이크 소리를 분석하지 못했어요. 다시 한 번 눌러 보시고, 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.");
+      micIdleUi();
+      showMicMsgBoth("마이크 소리를 분석하지 못했어요. 다시 한 번 눌러 보시고, 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.");
       return;
     }
 
@@ -4712,11 +5230,18 @@ button:active { transform: scale(0.97); }
     micState.pendingCount = 0;
     micState.smoothedFreq = 0;
     micState.freqHistory = [];
-    if (micToggleBtn) micToggleBtn.disabled = false;
-    updateMicButton(true);
-    if (micTunerEl) micTunerEl.classList.add("listening");
-    resetMicReadout();
-    setMicHint("기타 줄을 한 번 튕겨 보세요.", "");
+    if (micMode === "match") {
+      if (matchMicToggleBtn) matchMicToggleBtn.disabled = false;
+      micState.targetIdx = currentMatchString();
+      updateMatchMicUi(true);
+      matchOnMicReady();
+    } else {
+      if (micToggleBtn) micToggleBtn.disabled = false;
+      updateMicButton(true);
+      if (micTunerEl) micTunerEl.classList.add("listening");
+      resetMicReadout();
+      setMicHint("기타 줄을 한 번 튕겨 보세요.", "");
+    }
     micState.rafId = window.requestAnimationFrame(micAnalysisLoop);
   }
 
@@ -4727,8 +5252,12 @@ button:active { transform: scale(0.97); }
       showMicMsg("이 화면에서는 실시간 마이크 튜닝을 쓸 수 없어요. Chrome에서 HTTPS 주소로 열면 마이크로 조율할 수 있고, 지금도 위의 기준음 버튼으로 소리를 들으며 맞출 수 있어요.");
     }
     micToggleBtn.addEventListener("click", function () {
-      if (micState.listening) stopMicTuner();
-      else startMicTuner();
+      if (micState.listening && micMode === "tuner") { stopMicTuner(); return; }
+      if (micState.starting) return;
+      if (micState.listening) stopMicTuner();   // 음 맞혀 보기 듣기가 켜져 있던 경우
+      micMode = "tuner";
+      micState.targetIdx = tunerTargetIdx;
+      startMicTuner();
     });
     if (micPillsEl) {
       micPillsEl.addEventListener("click", function (e) {
@@ -4740,7 +5269,8 @@ button:active { transform: scale(0.97); }
         var raw = btn.getAttribute("data-target");
         var idx = raw === "auto" ? -1 : parseInt(raw, 10);
         if (isNaN(idx)) idx = -1;
-        micState.targetIdx = idx;
+        tunerTargetIdx = idx;
+        if (micMode === "tuner") micState.targetIdx = idx;
         micState.smoothedFreq = 0;
         micState.freqHistory = [];
         micState.pendingFreq = 0;
@@ -5773,6 +6303,795 @@ button:active { transform: scale(0.97); }
     renderLog();
   }
 
+  // ===== v6: Simply 스타일 따라 치기 연습 (6단계 코스 · 흐르는 코드 플레이어 · 음 맞혀 보기) =====
+  var COURSE_STEPS = [
+    {
+      id: "s1", title: "첫 줄 튕기기", sub: "6번·5번·4번 개방현을 소리로 확인해요",
+      action: "match-low3", actionLabel: "음 맞혀 보기에서 연습"
+    },
+    {
+      id: "s2", title: "모든 개방현 익히기", sub: "6번 줄부터 1번 줄까지 순서대로",
+      action: "match-all6", actionLabel: "6줄 전체 연습"
+    },
+    {
+      id: "s3", title: "첫 코드 Em & Am", sub: "두 코드 지판을 누르고 소리로 번갈아 들어요",
+      action: "drill-Em-Am", actionLabel: "Em · Am 짚어 보기", chords: ["Em", "Am"]
+    },
+    {
+      id: "s4", title: "Em ↔ Am 코드 체인지", sub: "흐르는 코드 플레이어 · 60 BPM",
+      action: "play-emam", actionLabel: "Em → Am 시작"
+    },
+    {
+      id: "s5", title: "필수 코드 G · C · D", sub: "세 코드 모양을 보고 스트로크로 이어요",
+      action: "drill-G-C-D", actionLabel: "G · C · D 짚어 보기", chords: ["G", "C", "D"]
+    },
+    {
+      id: "s6", title: "첫 완곡 도전", sub: "G → Em → C → D 4코드 진행",
+      action: "play-gemcd", actionLabel: "G→Em→C→D 시작"
+    }
+  ];
+  function courseKey(id) { return "ag_course:" + id; }
+
+  var courseStepsEl = document.getElementById("course-steps");
+  var coursePctEl = document.getElementById("course-pct");
+  var courseFillEl = document.getElementById("course-bar-fill");
+  var courseCountEl = document.getElementById("course-count");
+
+  function getCourseDone(id) { return lsGet(courseKey(id)) === "1"; }
+  function getFirstOpenCourseIndex() {
+    for (var ci = 0; ci < COURSE_STEPS.length; ci++) {
+      if (!getCourseDone(COURSE_STEPS[ci].id)) return ci;
+    }
+    return -1;
+  }
+
+  function flashCard(cardEl) {
+    if (!cardEl) return;
+    cardEl.classList.remove("pa-flash");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("pa-flash");
+    setTimeout(function () { cardEl.classList.remove("pa-flash"); }, 1100);
+  }
+
+  function renderCourse() {
+    if (!courseStepsEl) return;
+    var doneCount = 0;
+    for (var k = 0; k < COURSE_STEPS.length; k++) {
+      if (getCourseDone(COURSE_STEPS[k].id)) doneCount++;
+    }
+    var pct = Math.round((doneCount / COURSE_STEPS.length) * 100);
+    if (coursePctEl) coursePctEl.textContent = pct + "%";
+    if (courseFillEl) courseFillEl.style.width = pct + "%";
+    if (courseCountEl) courseCountEl.textContent = doneCount + " / " + COURSE_STEPS.length + "단계 완료";
+    var curIdx = getFirstOpenCourseIndex();
+
+    courseStepsEl.innerHTML = "";
+    COURSE_STEPS.forEach(function (st, idx) {
+      var done = getCourseDone(st.id);
+      var wrap = document.createElement("div");
+      wrap.className = "course-step" + (done ? " done" : "") + (idx === curIdx ? " current" : "");
+      wrap.setAttribute("data-course-step", st.id);
+
+      var main = document.createElement("div");
+      main.className = "course-step-main";
+      main.innerHTML = '<div class="course-num">' + (done ? "✓" : (idx + 1)) + '</div>' +
+        '<div class="course-info">' +
+          '<div class="course-step-title">' + st.title + (idx === curIdx ? '<span class="course-here">지금 여기</span>' : '') + '</div>' +
+          '<div class="course-step-sub">' + st.sub + '</div>' +
+        '</div>';
+      wrap.appendChild(main);
+
+      var actions = document.createElement("div");
+      actions.className = "course-step-actions";
+
+      var startBtn = document.createElement("button");
+      startBtn.type = "button";
+      startBtn.className = "btn btn-primary btn-sm course-start";
+      startBtn.textContent = "▶ 시작";
+      startBtn.addEventListener("click", function () { runCourseStep(st, wrap); });
+      actions.appendChild(startBtn);
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "btn btn-done btn-sm" + (done ? " is-done" : "");
+      checkBtn.textContent = done ? "완료 ✓" : "완료 체크";
+      checkBtn.setAttribute("aria-pressed", done ? "true" : "false");
+      checkBtn.addEventListener("click", function () {
+        if (getCourseDone(st.id)) lsDel(courseKey(st.id));
+        else lsSet(courseKey(st.id), "1");
+        renderCourse();
+      });
+      actions.appendChild(checkBtn);
+      wrap.appendChild(actions);
+      courseStepsEl.appendChild(wrap);
+    });
+    updateProgress();
+  }
+
+  function runCourseStep(st, stepEl) {
+    ensureAudio();
+    if (st.action === "match-low3" || st.action === "match-all6") {
+      selectMatchSet(st.action === "match-low3" ? "low3" : "all6");
+      var mc = document.getElementById("match-card");
+      flashCard(mc);
+      if (mc && mc.scrollIntoView) mc.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (st.action === "play-emam" || st.action === "play-gemcd") {
+      selectPaProgression(st.action === "play-emam" ? "emam" : "gemcd");
+      setPaBpm(60);
+      var pc = document.getElementById("play-along-card");
+      flashCard(pc);
+      if (pc && pc.scrollIntoView) pc.scrollIntoView({ behavior: "smooth", block: "start" });
+      startPlayAlong();
+      return;
+    }
+    if (st.action.indexOf("drill-") === 0 && st.chords) {
+      toggleCourseDrill(st, stepEl);
+    }
+  }
+
+  // Compact chord diagrams shared by the play-along stage, course drill and timeline
+  function buildMiniChordSVG(c) {
+    var w = 78, h = 92;
+    var left = 16, right = 66, top = 16, bottom = 72;
+    var frets = 4;
+    var baseFret = (c.baseFret && c.baseFret > 1) ? c.baseFret : 1;
+    var colGap = (right - left) / 5;
+    var rowGap = (bottom - top) / frets;
+    var strNames = ["E", "A", "D", "G", "B", "e"];
+    var p = ['<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" class="mini-chord-svg" aria-hidden="true">'];
+    if (baseFret === 1) {
+      p.push('<rect class="mc-nut" x="' + (left - 1.5) + '" y="' + (top - 3) + '" width="' + (right - left + 3) + '" height="3" rx="1"/>');
+    } else {
+      p.push('<text class="mc-fr" x="7" y="' + (top + 9) + '" font-size="7" font-weight="700">' + baseFret + 'fr</text>');
+    }
+    for (var f = 1; f <= frets; f++) {
+      var y = top + f * rowGap;
+      p.push('<line class="mc-fret" x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke-width="1.4"/>');
+    }
+    for (var s = 0; s < 6; s++) {
+      var x = left + s * colGap;
+      p.push('<line class="mc-str" x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + bottom + '" stroke-width="' + (1.6 - s * 0.14).toFixed(1) + '"/>');
+      p.push('<text class="mc-lbl" x="' + x + '" y="' + (h - 6) + '" font-size="6.5" text-anchor="middle">' + strNames[s] + '</text>');
+      var fv = c.frets[s];
+      if (fv === -1) {
+        p.push('<text class="mc-x" x="' + x + '" y="10" font-size="8.5" font-weight="700" text-anchor="middle">×</text>');
+      } else if (fv === 0) {
+        p.push('<circle class="mc-mark" cx="' + x + '" cy="7" r="2.6" stroke-width="1.3"/>');
+      }
+    }
+    if (c.barre) {
+      var by = top + (c.barre.fret - baseFret + 0.5) * rowGap;
+      var bx1 = left + c.barre.from * colGap - 4.5;
+      var bx2 = left + c.barre.to * colGap + 4.5;
+      p.push('<rect x="' + bx1 + '" y="' + (by - 4.5) + '" width="' + (bx2 - bx1) + '" height="9" rx="4.5" fill="' + FINGER_COLORS[1] + '" opacity="0.9"/>');
+    }
+    for (var i = 0; i < 6; i++) {
+      var fr = c.frets[i];
+      var fn = c.fingers[i];
+      if (fr > 0 && !(c.barre && fr === c.barre.fret && fn === 1)) {
+        var dx = left + i * colGap;
+        var dy = top + (fr - baseFret + 0.5) * rowGap;
+        p.push('<circle cx="' + dx + '" cy="' + dy + '" r="5" fill="' + (FINGER_COLORS[fn] || "#D45238") + '" stroke="#FFF8F0" stroke-width="1"/>');
+        p.push('<text x="' + dx + '" y="' + (dy + 2.7) + '" font-size="7" font-weight="700" fill="#FFF" text-anchor="middle">' + fn + '</text>');
+      }
+    }
+    p.push('</svg>');
+    return p.join("");
+  }
+
+  // ----- Course chord drill (steps 3 & 5) -----
+  var drillState = { stepId: null, chords: [], idx: 0, timer: null };
+
+  function stopDrillCycle() {
+    if (drillState.timer) { clearTimeout(drillState.timer); drillState.timer = null; }
+    document.querySelectorAll(".drill-chord.playing").forEach(function (el) { el.classList.remove("playing"); });
+    document.querySelectorAll(".drill-cycle-btn").forEach(function (b) {
+      b.textContent = "🔁 번갈아 듣기";
+      b.classList.remove("is-on");
+    });
+  }
+
+  function toggleCourseDrill(st, stepEl) {
+    var open = stepEl.querySelector(".course-drill");
+    if (open) {
+      stopDrillCycle();
+      open.parentNode.removeChild(open);
+      return;
+    }
+    stopDrillCycle();
+    document.querySelectorAll(".course-drill").forEach(function (d) {
+      if (d.parentNode) d.parentNode.removeChild(d);
+    });
+    var drill = document.createElement("div");
+    drill.className = "course-drill";
+
+    var row = document.createElement("div");
+    row.className = "drill-chords";
+    st.chords.forEach(function (cid) {
+      var c = CHORD_MAP[cid];
+      if (!c) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "drill-chord";
+      b.setAttribute("data-drill-chord", cid);
+      b.innerHTML = '<div class="drill-chord-name">' + c.name + '</div>' + buildMiniChordSVG(c);
+      b.addEventListener("click", function () {
+        stopDrillCycle();
+        playChord(cid, false, "down");
+        b.classList.add("playing");
+        setTimeout(function () { b.classList.remove("playing"); }, 500);
+      });
+      row.appendChild(b);
+    });
+    drill.appendChild(row);
+
+    var controls = document.createElement("div");
+    controls.className = "drill-controls";
+    var cycleBtn = document.createElement("button");
+    cycleBtn.type = "button";
+    cycleBtn.className = "btn btn-soft btn-sm drill-cycle-btn";
+    cycleBtn.textContent = "🔁 번갈아 듣기";
+    cycleBtn.addEventListener("click", function () {
+      if (drillState.timer) { stopDrillCycle(); return; }
+      startDrillCycle(st, drill, cycleBtn);
+    });
+    controls.appendChild(cycleBtn);
+    var hint = document.createElement("span");
+    hint.className = "drill-hint";
+    hint.textContent = "지판을 누르면 소리가 나요. 손 모양을 따라 잡아 보세요!";
+    controls.appendChild(hint);
+    drill.appendChild(controls);
+    stepEl.appendChild(drill);
+    if (drill.scrollIntoView) drill.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function startDrillCycle(st, drill, cycleBtn) {
+    stopMetro();
+    stopArpDemo();
+    stopSongPlayer();
+    stopPlayAlong();
+    ensureAudio();
+    drillState.stepId = st.id;
+    drillState.chords = st.chords.slice();
+    drillState.idx = -1;
+    cycleBtn.textContent = "■ 멈춤";
+    cycleBtn.classList.add("is-on");
+    function tick() {
+      drillState.idx = (drillState.idx + 1) % drillState.chords.length;
+      var cid = drillState.chords[drillState.idx];
+      playChord(cid, false, "down");
+      drill.querySelectorAll(".drill-chord").forEach(function (el) {
+        el.classList.toggle("playing", el.getAttribute("data-drill-chord") === cid);
+      });
+      drillState.timer = setTimeout(tick, 2000);   // 60 BPM · 두 박마다 다음 코드
+    }
+    tick();
+  }
+
+  // ----- Play-along (흐르는 코드 플레이어) -----
+  var PA_PROGRESSIONS = [
+    { id: "emam", label: "Em → Am", tag: "입문 2코드", chords: ["Em", "Am"] },
+    { id: "gemcd", label: "G → Em → C → D", tag: "국민 진행", chords: ["G", "Em", "C", "D"] },
+    { id: "cgamf", label: "C → G → Am → F*", tag: "팝 대표 진행", chords: ["C", "G", "Am", "F_easy"] },
+    { id: "amfcg", label: "Am → F* → C → G", tag: "감성 발라드", chords: ["Am", "F_easy", "C", "G"] },
+    { id: "gdemc", label: "G → D → Em → C", tag: "밝은 어쿠스틱", chords: ["G", "D", "Em", "C"] }
+  ];
+  var PA_BEATS = 4;
+  var paProgId = "gemcd";
+  var paBpm = 60;
+  var paPlaying = false;
+  var paBeat = -1;
+  var paBar = 0;
+  var paTimer = null;
+  var paOptClick = true;
+  var paOptChord = true;
+
+  var paPresetsEl = document.getElementById("pa-presets");
+  var paCurrentNameEl = document.getElementById("pa-current-name");
+  var paCurrentSvgEl = document.getElementById("pa-current-svg");
+  var paNextNameEl = document.getElementById("pa-next-name");
+  var paNextSvgEl = document.getElementById("pa-next-svg");
+  var paBeatsEl = document.getElementById("pa-beats");
+  var paTimelineEl = document.getElementById("pa-timeline");
+  var paToggleBtn = document.getElementById("pa-toggle");
+  var paBpmValEl = document.getElementById("pa-bpm-val");
+  var paBpmSlider = document.getElementById("pa-bpm-slider");
+
+  function findPaProg(id) {
+    for (var i = 0; i < PA_PROGRESSIONS.length; i++) {
+      if (PA_PROGRESSIONS[i].id === id) return PA_PROGRESSIONS[i];
+    }
+    return PA_PROGRESSIONS[0];
+  }
+
+  function renderPaPresets() {
+    if (!paPresetsEl) return;
+    paPresetsEl.innerHTML = "";
+    PA_PROGRESSIONS.forEach(function (pr) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pa-chip" + (pr.id === paProgId ? " active" : "");
+      b.setAttribute("data-pa-prog", pr.id);
+      b.setAttribute("aria-pressed", pr.id === paProgId ? "true" : "false");
+      b.innerHTML = '<span>' + pr.label + '</span><small>' + pr.tag + '</small>';
+      b.addEventListener("click", function () {
+        if (paProgId === pr.id) return;
+        var wasPlaying = paPlaying;
+        selectPaProgression(pr.id);
+        if (wasPlaying) startPlayAlong();
+      });
+      paPresetsEl.appendChild(b);
+    });
+  }
+
+  function updatePaTimelineProgress() {
+    if (!paTimelineEl) return;
+    paTimelineEl.querySelectorAll(".pa-tl").forEach(function (el, idx) {
+      el.classList.toggle("now", idx === paBar);
+      el.classList.toggle("done", idx < paBar);
+      var bar = el.querySelector(".pa-tl-bar > i");
+      if (bar) {
+        bar.style.width = (idx < paBar ? 100 : (idx === paBar && paBeat >= 0 ? Math.round(((paBeat + 1) / PA_BEATS) * 100) : 0)) + "%";
+      }
+    });
+  }
+
+  function updatePaBeats() {
+    if (!paBeatsEl) return;
+    var dots = paBeatsEl.querySelectorAll(".pa-beat");
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle("on", i === paBeat);
+    }
+  }
+
+  function renderPaStage() {
+    var pr = findPaProg(paProgId);
+    var n = pr.chords.length;
+    var curId = pr.chords[paBar % n];
+    var nextId = pr.chords[(paBar + 1) % n];
+    var cur = CHORD_MAP[curId];
+    var nxt = CHORD_MAP[nextId];
+    if (paCurrentNameEl) paCurrentNameEl.textContent = cur ? cur.name : curId;
+    if (paNextNameEl) paNextNameEl.textContent = nxt ? nxt.name : nextId;
+    if (paCurrentSvgEl) paCurrentSvgEl.innerHTML = cur ? buildMiniChordSVG(cur) : "";
+    if (paNextSvgEl) paNextSvgEl.innerHTML = nxt ? buildMiniChordSVG(nxt) : "";
+    if (paTimelineEl) {
+      paTimelineEl.innerHTML = "";
+      pr.chords.forEach(function (cid, idx) {
+        var c = CHORD_MAP[cid];
+        var d = document.createElement("div");
+        d.className = "pa-tl";
+        d.setAttribute("data-pa-idx", String(idx));
+        d.innerHTML = '<div class="pa-tl-name">' + (c ? c.name : cid) + '</div><div class="pa-tl-bar"><i></i></div>';
+        paTimelineEl.appendChild(d);
+      });
+    }
+    updatePaBeats();
+    updatePaTimelineProgress();
+  }
+
+  function renderPaBpmUi() {
+    if (paBpmValEl) paBpmValEl.textContent = String(paBpm);
+    if (paBpmSlider) paBpmSlider.value = String(paBpm);
+    document.querySelectorAll("[data-pa-bpm]").forEach(function (b) {
+      b.classList.toggle("active", Number(b.getAttribute("data-pa-bpm")) === paBpm);
+    });
+  }
+
+  function setPaBpm(v) {
+    var n = Math.round(Number(v));
+    if (isNaN(n)) return;
+    if (n < 45) n = 45;
+    if (n > 120) n = 120;
+    paBpm = n;
+    renderPaBpmUi();
+    if (paPlaying) {
+      if (paTimer) clearTimeout(paTimer);
+      paTimer = setTimeout(paTick, 60000 / paBpm);
+    }
+  }
+
+  function paTick() {
+    if (!paPlaying) return;
+    var pr = findPaProg(paProgId);
+    paBeat++;
+    if (paBeat >= PA_BEATS) {
+      paBeat = 0;
+      paBar = (paBar + 1) % pr.chords.length;
+    }
+    if (paBeat === 0) {
+      renderPaStage();
+      if (paOptChord) playChord(pr.chords[paBar], false, "down");
+    } else {
+      updatePaBeats();
+      updatePaTimelineProgress();
+    }
+    if (paOptClick) playClick(paBeat === 0);
+    paTimer = setTimeout(paTick, 60000 / paBpm);
+  }
+
+  function startPlayAlong() {
+    stopMetro();
+    stopArpDemo();
+    stopSongPlayer();
+    stopDrillCycle();
+    ensureAudio();
+    if (paTimer) { clearTimeout(paTimer); paTimer = null; }
+    paPlaying = true;
+    if (paToggleBtn) {
+      paToggleBtn.textContent = "⏸ 멈춤";
+      paToggleBtn.classList.add("is-playing");
+    }
+    paTimer = setTimeout(paTick, 0);
+  }
+
+  function stopPlayAlong() {
+    if (paTimer) { clearTimeout(paTimer); paTimer = null; }
+    paPlaying = false;
+    paBeat = -1;
+    if (paToggleBtn) {
+      paToggleBtn.textContent = "▶ 시작";
+      paToggleBtn.classList.remove("is-playing");
+    }
+    updatePaBeats();
+    updatePaTimelineProgress();
+  }
+
+  function resetPlayAlong() {
+    var wasPlaying = paPlaying;
+    if (paTimer) { clearTimeout(paTimer); paTimer = null; }
+    paPlaying = false;
+    paBar = 0;
+    paBeat = -1;
+    renderPaStage();
+    if (wasPlaying) {
+      startPlayAlong();
+    } else if (paToggleBtn) {
+      paToggleBtn.textContent = "▶ 시작";
+      paToggleBtn.classList.remove("is-playing");
+    }
+  }
+
+  function selectPaProgression(id) {
+    paProgId = id;
+    paBar = 0;
+    paBeat = -1;
+    renderPaPresets();
+    renderPaStage();
+  }
+
+  function initPlayAlong() {
+    if (!paPresetsEl) return;
+    renderPaPresets();
+    renderPaStage();
+    renderPaBpmUi();
+    if (paToggleBtn) {
+      paToggleBtn.addEventListener("click", function () {
+        if (paPlaying) stopPlayAlong();
+        else startPlayAlong();
+      });
+    }
+    var resetBtn = document.getElementById("pa-reset");
+    if (resetBtn) resetBtn.addEventListener("click", resetPlayAlong);
+    if (paBpmSlider) {
+      paBpmSlider.addEventListener("input", function () { setPaBpm(paBpmSlider.value); });
+    }
+    document.querySelectorAll("[data-pa-bpm]").forEach(function (b) {
+      b.addEventListener("click", function () { setPaBpm(b.getAttribute("data-pa-bpm")); });
+    });
+    var minus = document.getElementById("pa-bpm-minus");
+    var plus = document.getElementById("pa-bpm-plus");
+    if (minus) minus.addEventListener("click", function () { setPaBpm(paBpm - 5); });
+    if (plus) plus.addEventListener("click", function () { setPaBpm(paBpm + 5); });
+    var optClick = document.getElementById("pa-opt-click");
+    var optChord = document.getElementById("pa-opt-chord");
+    if (optClick) optClick.addEventListener("change", function () { paOptClick = optClick.checked; });
+    if (optChord) optChord.addEventListener("change", function () { paOptChord = optChord.checked; });
+    window.addEventListener("pagehide", function () { if (paPlaying) stopPlayAlong(); });
+  }
+
+  // ----- Pitch match (음 맞혀 보기 · reuses the shared micState + detectPitch) -----
+  var MATCH_SETS = [
+    { id: "all6", label: "개방현 6줄", strings: [0, 1, 2, 3, 4, 5] },
+    { id: "low3", label: "저음 3줄", strings: [0, 1, 2] },
+    { id: "high3", label: "고음 3줄", strings: [3, 4, 5] },
+    { id: "random", label: "랜덤 1줄", strings: null }
+  ];
+  var MATCH_TOL_CENTS = 15;     // a bit more forgiving than the ±5¢ tuner
+  var MATCH_HOLD_MS = 350;      // stay in tune this long to pass
+  var matchSetId = "all6";
+  var matchQueue = [];
+  var matchPos = 0;
+  var matchDone = [];
+  var matchInTuneSince = 0;
+  var matchLockUntil = 0;
+  var matchComplete = false;
+  var matchStreak = 0;
+  var matchFlashTimer = null;
+
+  var matchCardEl = document.getElementById("match-card");
+  var matchSetsEl = document.getElementById("match-sets");
+  var matchStageEl = document.getElementById("match-stage");
+  var matchDotsEl = document.getElementById("match-dots");
+  var matchTargetEl = document.getElementById("match-target");
+  var matchTargetKoEl = document.getElementById("match-target-ko");
+  var matchFeedbackEl = document.getElementById("match-feedback");
+  var matchHeardEl = document.getElementById("match-heard");
+  var matchMsgEl = document.getElementById("match-msg");
+  var matchMicToggleBtn = document.getElementById("match-mic-toggle");
+  var matchSkipBtn = document.getElementById("match-skip-btn");
+  var matchRefBtn = document.getElementById("match-ref-btn");
+  var matchRestartBtn = document.getElementById("match-restart-btn");
+
+  function findMatchSet(id) {
+    for (var i = 0; i < MATCH_SETS.length; i++) {
+      if (MATCH_SETS[i].id === id) return MATCH_SETS[i];
+    }
+    return MATCH_SETS[0];
+  }
+  function matchNow() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+  function currentMatchString() {
+    if (!matchQueue.length) return 0;
+    return matchQueue[Math.min(matchPos, matchQueue.length - 1)];
+  }
+  function showMatchMsg(text) {
+    if (!matchMsgEl) return;
+    matchMsgEl.textContent = text;
+    matchMsgEl.classList.add("show");
+  }
+  function hideMatchMsg() {
+    if (!matchMsgEl) return;
+    matchMsgEl.classList.remove("show");
+    matchMsgEl.textContent = "";
+  }
+  function updateMatchMicUi(listening) {
+    if (!matchMicToggleBtn) return;
+    if (listening) {
+      matchMicToggleBtn.textContent = "맞히기 멈추기";
+      matchMicToggleBtn.classList.add("listening");
+      matchMicToggleBtn.setAttribute("aria-pressed", "true");
+      matchMicToggleBtn.disabled = false;
+    } else {
+      matchMicToggleBtn.textContent = "🎤 마이크로 맞혀 보기 시작";
+      matchMicToggleBtn.classList.remove("listening");
+      matchMicToggleBtn.setAttribute("aria-pressed", "false");
+      matchMicToggleBtn.disabled = !micSupported();
+    }
+    if (matchCardEl) matchCardEl.classList.toggle("listening", listening);
+  }
+  function setMatchFeedback(text) {
+    if (matchFeedbackEl) matchFeedbackEl.textContent = text;
+  }
+  function setMatchHeard(text) {
+    if (matchHeardEl) matchHeardEl.textContent = text;
+  }
+  function fmtCents(c) {
+    var r = Math.round(c);
+    return (r > 0 ? "+" : "") + r + "¢";
+  }
+  function buildMatchQueue() {
+    var set = findMatchSet(matchSetId);
+    if (set.strings) {
+      matchQueue = set.strings.slice();
+    } else {
+      // Random: one target at a time, extended as each one succeeds.
+      matchQueue = [Math.floor(Math.random() * 6)];
+    }
+    matchPos = 0;
+    matchDone = matchQueue.map(function () { return false; });
+    matchComplete = false;
+    matchStreak = 0;
+    matchInTuneSince = 0;
+    matchLockUntil = 0;
+  }
+  function renderMatchSets() {
+    if (!matchSetsEl) return;
+    matchSetsEl.innerHTML = "";
+    MATCH_SETS.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "match-set" + (s.id === matchSetId ? " active" : "");
+      b.setAttribute("data-match-set", s.id);
+      b.setAttribute("aria-pressed", s.id === matchSetId ? "true" : "false");
+      b.textContent = s.label;
+      b.addEventListener("click", function () { selectMatchSet(s.id); });
+      matchSetsEl.appendChild(b);
+    });
+  }
+  function renderMatchDots() {
+    if (!matchDotsEl) return;
+    var set = findMatchSet(matchSetId);
+    if (!set.strings) {
+      matchDotsEl.innerHTML = '<span class="match-streak">연속 ' + matchStreak + '개 성공!</span>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < matchQueue.length; i++) {
+      html += '<span class="match-dot' + (matchDone[i] ? " done" : "") + (i === matchPos && !matchComplete ? " now" : "") + '"></span>';
+    }
+    matchDotsEl.innerHTML = html;
+  }
+  function renderMatchStage() {
+    var str = OPEN_STRINGS[currentMatchString()];
+    if (matchTargetEl) matchTargetEl.textContent = str.num + "번 줄 · " + str.label;
+    if (matchTargetKoEl) matchTargetKoEl.textContent = str.ko + " (" + str.note + " · " + str.freq.toFixed(1) + " Hz)";
+    renderMatchDots();
+    if (matchSkipBtn) matchSkipBtn.textContent = matchComplete ? "↺ 다시 시작" : "쳤어요! 다음 →";
+  }
+  function selectMatchSet(id) {
+    matchSetId = id;
+    buildMatchQueue();
+    renderMatchSets();
+    renderMatchStage();
+    setMatchFeedback("줄을 한 번 또렷하게 튕겨 보세요");
+    setMatchHeard("—");
+    if (matchStageEl) matchStageEl.classList.remove("ok");
+    if (micMode === "match") micState.targetIdx = currentMatchString();
+  }
+  function restartMatch() {
+    buildMatchQueue();
+    if (matchStageEl) matchStageEl.classList.remove("ok");
+    renderMatchStage();
+    setMatchHeard("—");
+    setMatchFeedback("줄을 한 번 또렷하게 튕겨 보세요");
+    if (micMode === "match") micState.targetIdx = currentMatchString();
+  }
+  function matchOnMicReady() {
+    matchInTuneSince = 0;
+    matchLockUntil = 0;
+    setMatchFeedback("줄을 한 번 또렷하게 튕겨 보세요");
+  }
+  function matchSilenceReset() {
+    matchInTuneSince = 0;
+    setMatchHeard("—");
+    if (!matchComplete) setMatchFeedback("줄을 한 번 또렷하게 튕겨 보세요");
+  }
+  function matchFlashOk() {
+    if (!matchStageEl) return;
+    matchStageEl.classList.add("ok");
+    if (matchFlashTimer) clearTimeout(matchFlashTimer);
+    matchFlashTimer = setTimeout(function () { matchStageEl.classList.remove("ok"); }, 720);
+  }
+  function updateMatchReadout(freq) {
+    if (!matchCardEl || matchComplete) return;
+    var now = matchNow();
+    if (now < matchLockUntil) return;
+    var tIdx = currentMatchString();
+    var target = OPEN_STRINGS[tIdx];
+    var centsRaw = 1200 * log2(freq / target.freq);
+
+    // Nearest open string tells the player what they actually plucked.
+    var nearIdx = 0;
+    var nearAbs = Infinity;
+    for (var i = 0; i < OPEN_STRINGS.length; i++) {
+      var d = Math.abs(1200 * log2(freq / OPEN_STRINGS[i].freq));
+      if (d < nearAbs) { nearAbs = d; nearIdx = i; }
+    }
+    var near = OPEN_STRINGS[nearIdx];
+    var nearCents = 1200 * log2(freq / near.freq);
+    setMatchHeard(near.num + "번 줄 " + near.label + " " + fmtCents(nearCents) + " · " + freq.toFixed(1) + " Hz");
+
+    if (Math.abs(centsRaw) <= MATCH_TOL_CENTS) {
+      if (!matchInTuneSince) matchInTuneSince = now;
+      if (now - matchInTuneSince >= MATCH_HOLD_MS) {
+        matchSucceed();
+      } else {
+        setMatchFeedback("좋아요, 그대로 유지해요… ✓");
+      }
+    } else {
+      matchInTuneSince = 0;
+      if (nearIdx !== tIdx) {
+        setMatchFeedback("지금은 " + near.num + "번 줄 " + near.label + " 소리예요. " + target.num + "번 줄(" + target.label + ")을 튕겨 보세요");
+      } else if (centsRaw < -MATCH_TOL_CENTS) {
+        setMatchFeedback("조금 낮아요 — 페그를 천천히 조여 보세요");
+      } else {
+        setMatchFeedback("조금 높아요 — 페그를 천천히 풀어 보세요");
+      }
+    }
+  }
+  function matchSucceed() {
+    if (matchComplete) return;
+    matchInTuneSince = 0;
+    matchLockUntil = matchNow() + 750;
+    matchDone[matchPos] = true;
+    matchStreak++;
+    matchFlashOk();
+    var set = findMatchSet(matchSetId);
+    var lastIdx = matchQueue.length - 1;
+    if (set.strings && matchPos >= lastIdx) {
+      matchComplete = true;
+      renderMatchStage();
+      setMatchFeedback("세트 완성! 🎉 천천히 했어요, 최고예요!");
+      return;
+    }
+    setMatchFeedback("좋아요! ✓");
+    setTimeout(function () {
+      if (matchComplete) return;
+      matchPos++;
+      if (!set.strings) {
+        var prev = matchQueue[matchPos - 1];
+        var pick = prev;
+        while (pick === prev) pick = Math.floor(Math.random() * 6);
+        matchQueue.push(pick);
+        matchDone.push(false);
+      }
+      if (micMode === "match") micState.targetIdx = currentMatchString();
+      renderMatchStage();
+      setMatchFeedback("다음 줄을 튕겨 보세요");
+    }, 650);
+  }
+  function matchAdvanceManual() {
+    // Fallback for screens without a mic: listen to the reference tone and press on.
+    if (matchComplete) { restartMatch(); return; }
+    var set = findMatchSet(matchSetId);
+    matchDone[matchPos] = true;
+    matchStreak++;
+    var lastIdx = matchQueue.length - 1;
+    if (set.strings && matchPos >= lastIdx) {
+      matchComplete = true;
+      matchFlashOk();
+      renderMatchStage();
+      setMatchHeard("—");
+      setMatchFeedback("세트 완성! 🎉 천천히 했어요, 최고예요!");
+      return;
+    }
+    matchPos++;
+    if (!set.strings) {
+      var prev = matchQueue[matchPos - 1];
+      var pick = prev;
+      while (pick === prev) pick = Math.floor(Math.random() * 6);
+      matchQueue.push(pick);
+      matchDone.push(false);
+    }
+    if (micMode === "match") micState.targetIdx = currentMatchString();
+    renderMatchStage();
+    setMatchHeard("—");
+    setMatchFeedback("좋아요! 다음 줄을 준비해요");
+  }
+  function initMatch() {
+    if (!matchCardEl) return;
+    buildMatchQueue();
+    renderMatchSets();
+    renderMatchStage();
+    if (!micSupported()) {
+      if (matchMicToggleBtn) matchMicToggleBtn.disabled = true;
+      showMatchMsg("이 화면에서는 마이크를 쓸 수 없어요. ‘기준음 듣기’로 소리를 듣고 ‘쳤어요! 다음’을 눌러 똑같이 연습할 수 있어요. Chrome 웹앱에서는 마이크로 자동 확인돼요!");
+    }
+    if (matchMicToggleBtn) {
+      matchMicToggleBtn.addEventListener("click", function () {
+        if (micState.starting) return;
+        if (micState.listening && micMode === "match") { stopMicTuner(); return; }
+        if (micState.listening) stopMicTuner();   // tuner was listening
+        micMode = "match";
+        micState.targetIdx = currentMatchString();
+        matchInTuneSince = 0;
+        matchLockUntil = 0;
+        startMicTuner();
+      });
+    }
+    if (matchRefBtn) {
+      matchRefBtn.addEventListener("click", function () {
+        var s = OPEN_STRINGS[currentMatchString()];
+        playPluck(s.freq, 0, 0.42);
+      });
+    }
+    if (matchSkipBtn) matchSkipBtn.addEventListener("click", matchAdvanceManual);
+    if (matchRestartBtn) matchRestartBtn.addEventListener("click", restartMatch);
+    window.addEventListener("pagehide", function () {
+      if (micState.listening && micMode === "match") stopMicTuner();
+    });
+  }
+
+  function initPracticeSimply() {
+    renderCourse();
+    initPlayAlong();
+    initMatch();
+  }
+
   // Init
   renderTuner();
   renderRefGallery();
@@ -5784,6 +7103,7 @@ button:active { transform: scale(0.97); }
   renderPatternsList();
   renderArps();
   renderSongs();
+  initPracticeSimply();
   updateProgress();
   initMicTuner();
   initCapo();
