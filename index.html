@@ -1861,7 +1861,7 @@ button:active { transform: scale(0.97); }
       <div class="mic-tuner" id="mic-tuner">
         <div class="mic-tuner-head">
           <div class="mic-tuner-title"><span class="mic-live-dot" aria-hidden="true"></span>실시간 마이크 튜너</div>
-          <div class="mic-tuner-sub">기타를 튕기면 마이크로 소리를 듣고 지금 음을 알려 줘요. ±5¢ 안에 들면 초록색으로 바뀌어요.</div>
+          <div class="mic-tuner-sub">기타를 튕기면 마이크로 소리를 듣고 지금 음을 알려 줘요. ±5¢ 안에 들면 초록색으로 바뀌어요. 조용한 곳에서 한 줄만 또렷하게 튕기면 가장 정확해요.</div>
         </div>
         <div class="mic-pills" id="mic-pills" role="group" aria-label="맞출 줄 선택">
           <button type="button" class="mic-pill active" data-target="auto" aria-pressed="true">자동</button>
@@ -3982,11 +3982,17 @@ button:active { transform: scale(0.97); }
   }
 
   // ===== Live Microphone Tuner =====
-  var MIC_FFT_SIZE = 4096;
-  var MIC_RMS_GATE = 0.012;      // ignore quiet room noise
+  var MIC_FFT_SIZE = 8192;
+  var MIC_RMS_GATE = 0.006;      // ignore quiet room noise (YIN confidence adds a second guard)
   var MIC_MIN_FREQ = 65;         // Hz, slightly below low E2 (82.41)
-  var MIC_MAX_FREQ = 460;        // Hz, above high E4 (329.63)
+  var MIC_MAX_FREQ = 420;        // Hz, above high E4 (329.63)
   var MIC_IN_TUNE_CENTS = 5;
+  var MIC_FRAME_MS = 55;         // analysis cadence (~18 fps)
+  var MIC_YIN_THRESHOLD = 0.15;  // first CMND local minimum under this wins
+  var MIC_YIN_FALLBACK = 0.25;   // global minimum accepted only under this
+  var MIC_ATTACK_RATIO = 1.8;    // RMS jump that marks a fresh pluck attack
+  var MIC_ATTACK_SETTLE_MS = 120; // let the attack transient (pitch spikes ~100 ms) pass
+  var MIC_STABLE_TOL = 0.03;     // consecutive frames within ±3% count as the same note
   var micState = {
     listening: false,
     starting: false,
@@ -3994,13 +4000,20 @@ button:active { transform: scale(0.97); }
     stream: null,
     ctx: null,
     source: null,
+    highpass: null,
+    lowpass: null,
     analyser: null,
     buffer: null,
-    corr: null,
-    prefix: null,
+    centered: null,
+    yinDiff: null,
+    yinCmnd: null,
     rafId: 0,
     lastUiAt: 0,
     lastDetectedAt: 0,
+    lastRms: 0,
+    attackSkipUntil: 0,
+    pendingFreq: 0,
+    pendingCount: 0,
     smoothedFreq: 0,
     freqHistory: []
   };
@@ -4058,79 +4071,126 @@ button:active { transform: scale(0.97); }
     }
   }
 
-  // Normalized autocorrelation (NSDF-like) with parabolic peak interpolation.
+  // Parabolic interpolation around a CMND local minimum for sub-sample lag accuracy.
+  function refineLag(cmnd, lag) {
+    var y0 = cmnd[lag - 1];
+    var y1 = cmnd[lag];
+    var y2 = cmnd[lag + 1];
+    var denom = y0 - 2 * y1 + y2;
+    var shift = 0;
+    if (Math.abs(denom) > 1e-12) {
+      shift = (0.5 * (y0 - y2)) / denom;
+      if (shift > 1) shift = 1;
+      if (shift < -1) shift = -1;
+    }
+    return lag + shift;
+  }
+
+  // YIN pitch detector (CMND) on the DC-removed time-domain buffer.
   function detectPitch(buf, sampleRate) {
     var n = buf.length;
-    var i, lag;
+    var i, tau, j;
+
+    // 1) Remove the DC offset so mic bias does not pull the reading.
+    var mean = 0;
+    for (i = 0; i < n; i++) mean += buf[i];
+    mean /= n;
+    var x = micState.centered;
+    if (!x || x.length < n) {
+      x = new Float32Array(n);
+      micState.centered = x;
+    }
     var sumSq = 0;
-    for (i = 0; i < n; i++) sumSq += buf[i] * buf[i];
+    for (i = 0; i < n; i++) {
+      var v = buf[i] - mean;
+      x[i] = v;
+      sumSq += v * v;
+    }
     var rms = Math.sqrt(sumSq / n);
     if (rms < MIC_RMS_GATE) return null;
 
     var minLag = Math.max(2, Math.floor(sampleRate / MIC_MAX_FREQ));
     var maxLag = Math.min(n - 2, Math.ceil(sampleRate / MIC_MIN_FREQ));
     if (maxLag <= minLag) return null;
+    var w = n - maxLag;                        // YIN integration window: the whole buffer up to maxLag
+    if (w < 64) return null;
 
-    // Prefix sums of energy let us normalize each lag in O(1).
-    var prefix = micState.prefix;
-    if (!prefix || prefix.length < n + 1) {
-      prefix = new Float64Array(n + 1);
-      micState.prefix = prefix;
+    // 2) Difference function d(tau) (YIN step 1).
+    var diff = micState.yinDiff;
+    if (!diff || diff.length < maxLag + 3) {
+      diff = new Float32Array(maxLag + 3);
+      micState.yinDiff = diff;
     }
-    prefix[0] = 0;
-    for (i = 0; i < n; i++) prefix[i + 1] = prefix[i] + buf[i] * buf[i];
-    var totalE = prefix[n];
-
-    var corr = micState.corr;
-    if (!corr || corr.length < maxLag + 2) {
-      corr = new Float32Array(maxLag + 2);
-      micState.corr = corr;
-    }
-
-    var maxVal = -Infinity;
-    var bestLag = minLag;
-    for (lag = minLag; lag <= maxLag; lag++) {
-      var limit = n - lag;
+    diff[0] = 0;
+    for (tau = 1; tau <= maxLag; tau++) {
       var acc = 0;
-      for (i = 0; i < limit; i++) acc += buf[i] * buf[i + lag];
-      var e1 = prefix[limit];
-      var e2 = totalE - prefix[lag];
-      var denom = e1 + e2;
-      var val = denom > 0 ? (2 * acc) / denom : 0;
-      corr[lag] = val;
-      if (val > maxVal) { maxVal = val; bestLag = lag; }
+      for (j = 0; j < w; j++) {
+        var d = x[j] - x[j + tau];
+        acc += d * d;
+      }
+      diff[tau] = acc;
     }
-    corr[minLag - 1] = corr[minLag];
-    corr[maxLag + 1] = corr[maxLag];
-    if (maxVal < 0.5) return null;   // too noisy / no clear pitch
 
-    // Prefer the first strong peak: avoids picking a double-period (octave-down) peak.
-    var threshold = maxVal * 0.9;
-    var chosenLag = -1;
-    for (lag = minLag; lag <= maxLag; lag++) {
-      if (corr[lag] >= threshold && corr[lag] >= corr[lag - 1] && corr[lag] >= corr[lag + 1]) {
-        chosenLag = lag;
+    // 3) Cumulative mean normalized difference d'(tau) (YIN step 2).
+    var cmnd = micState.yinCmnd;
+    if (!cmnd || cmnd.length < maxLag + 3) {
+      cmnd = new Float32Array(maxLag + 3);
+      micState.yinCmnd = cmnd;
+    }
+    cmnd[0] = 1;
+    var running = 0;
+    for (tau = 1; tau <= maxLag; tau++) {
+      running += diff[tau];
+      cmnd[tau] = running > 0 ? (diff[tau] * tau) / running : 1;
+    }
+    cmnd[maxLag + 1] = 1;
+
+    // 4) Absolute threshold: first local minimum under the threshold (YIN step 3).
+    var chosen = -1;
+    for (tau = minLag; tau < maxLag; tau++) {
+      if (cmnd[tau] < MIC_YIN_THRESHOLD) {
+        while (tau + 1 < maxLag && cmnd[tau + 1] < cmnd[tau]) tau++;
+        chosen = tau;
         break;
       }
     }
-    if (chosenLag < 0) chosenLag = bestLag;
-
-    // Parabolic interpolation around the peak for sub-sample accuracy.
-    var y0 = corr[chosenLag - 1];
-    var y1 = corr[chosenLag];
-    var y2 = corr[chosenLag + 1];
-    var pDenom = y0 - 2 * y1 + y2;
-    var shift = 0;
-    if (Math.abs(pDenom) > 1e-9) {
-      shift = (0.5 * (y0 - y2)) / pDenom;
-      if (shift > 1) shift = 1;
-      if (shift < -1) shift = -1;
+    if (chosen < 0) {
+      // No dip under the threshold: only accept a clearly good global minimum.
+      var bestLag = minLag;
+      var bestVal = cmnd[minLag];
+      for (tau = minLag + 1; tau < maxLag; tau++) {
+        if (cmnd[tau] < bestVal) { bestVal = cmnd[tau]; bestLag = tau; }
+      }
+      if (bestVal >= MIC_YIN_FALLBACK) return null;
+      chosen = bestLag;
     }
-    var trueLag = chosenLag + shift;
+
+    // 5) Parabolic interpolation for sub-sample lag.
+    var trueLag = refineLag(cmnd, chosen);
     if (trueLag <= 0) return null;
     var freq = sampleRate / trueLag;
     if (freq < MIC_MIN_FREQ || freq > MIC_MAX_FREQ) return null;
-    return { freq: freq, clarity: y1, rms: rms };
+
+    // 6) Manual string mode: when the 2nd harmonic (an octave up) was picked,
+    //    verify the real fundamental period (2 * tau) and prefer it if it fits.
+    if (micState.targetIdx >= 0 && micState.targetIdx < OPEN_STRINGS.length) {
+      var f0 = OPEN_STRINGS[micState.targetIdx].freq;
+      if (Math.abs(freq / f0 - 2) < 0.08) {
+        var tau2 = Math.round(trueLag * 2);
+        if (tau2 <= maxLag && cmnd[tau2] <= 0.35) {
+          var trueLag2 = refineLag(cmnd, tau2);
+          if (trueLag2 > 0) {
+            var freq2 = sampleRate / trueLag2;
+            if (freq2 >= MIC_MIN_FREQ && freq2 <= MIC_MAX_FREQ && Math.abs(freq2 / f0 - 1) < 0.08) {
+              freq = freq2;
+              chosen = tau2;
+            }
+          }
+        }
+      }
+    }
+
+    return { freq: freq, clarity: 1 - cmnd[chosen], rms: rms };
   }
 
   function updateMicReadout(freq) {
@@ -4175,7 +4235,7 @@ button:active { transform: scale(0.97); }
     if (!micState.listening || !micState.analyser || !micState.ctx) return;
     micState.rafId = window.requestAnimationFrame(micAnalysisLoop);
     var now = (window.performance && performance.now) ? performance.now() : Date.now();
-    if (now - micState.lastUiAt < 70) return;   // cap analysis at ~14 fps
+    if (now - micState.lastUiAt < MIC_FRAME_MS) return;   // ~18 fps cadence
     micState.lastUiAt = now;
 
     try {
@@ -4183,27 +4243,53 @@ button:active { transform: scale(0.97); }
     } catch (e) {
       return;
     }
-    var res = detectPitch(micState.buffer, micState.ctx.sampleRate);
+    var buf = micState.buffer;
+    // A fresh pluck makes the level jump; its attack sounds 15~40¢ sharp for ~100 ms.
+    var frameSq = 0;
+    for (var bi = 0; bi < buf.length; bi++) frameSq += buf[bi] * buf[bi];
+    var frameRms = Math.sqrt(frameSq / buf.length);
+    var isAttack = frameRms > MIC_RMS_GATE && frameRms > micState.lastRms * MIC_ATTACK_RATIO;
+    micState.lastRms = frameRms;
+    if (isAttack) {
+      micState.attackSkipUntil = now + MIC_ATTACK_SETTLE_MS;
+      micState.pendingFreq = 0;
+      micState.pendingCount = 0;
+    }
+    if (now < micState.attackSkipUntil) return;   // wait for the attack transient to settle
+
+    var res = detectPitch(buf, micState.ctx.sampleRate);
     if (res) {
       micState.lastDetectedAt = Date.now();
       var freq = res.freq;
+      // Only trust a note after 2 consecutive frames agree within ±3%.
+      if (micState.pendingFreq > 0 && Math.abs(freq - micState.pendingFreq) / micState.pendingFreq <= MIC_STABLE_TOL) {
+        micState.pendingCount++;
+      } else {
+        micState.pendingCount = 1;
+      }
+      micState.pendingFreq = freq;
+      if (micState.pendingCount < 2) return;
       var hist = micState.freqHistory;
       hist.push(freq);
       if (hist.length > 5) hist.shift();
       var sorted = hist.slice().sort(function (a, b) { return a - b; });
       var med = sorted[Math.floor(sorted.length / 2)];
-      if (!micState.smoothedFreq || Math.abs(med - micState.smoothedFreq) / micState.smoothedFreq > 0.12) {
+      if (!micState.smoothedFreq || Math.abs(med - micState.smoothedFreq) / micState.smoothedFreq > 0.08) {
         micState.smoothedFreq = med;   // big jump: snap to the new string
       } else {
-        micState.smoothedFreq = micState.smoothedFreq * 0.72 + med * 0.28;
+        micState.smoothedFreq = micState.smoothedFreq * 0.75 + med * 0.25;
       }
       updateMicReadout(micState.smoothedFreq);
-    } else if (Date.now() - micState.lastDetectedAt > 700) {
-      // Silent for a while: go back to the waiting state.
-      micState.smoothedFreq = 0;
-      micState.freqHistory = [];
-      resetMicReadout();
-      setMicHint("기타 줄을 한 번 튕겨 보세요.", "");
+    } else {
+      micState.pendingFreq = 0;
+      micState.pendingCount = 0;
+      if (Date.now() - micState.lastDetectedAt > 900) {
+        // Silent for a while: go back to the waiting state.
+        micState.smoothedFreq = 0;
+        micState.freqHistory = [];
+        resetMicReadout();
+        setMicHint("기타 줄을 한 번 튕겨 보세요.", "");
+      }
     }
   }
 
@@ -4231,6 +4317,14 @@ button:active { transform: scale(0.97); }
       try { micState.source.disconnect(); } catch (e) {}
       micState.source = null;
     }
+    if (micState.highpass) {
+      try { micState.highpass.disconnect(); } catch (e) {}
+      micState.highpass = null;
+    }
+    if (micState.lowpass) {
+      try { micState.lowpass.disconnect(); } catch (e) {}
+      micState.lowpass = null;
+    }
     if (micState.stream) {
       try {
         micState.stream.getTracks().forEach(function (t) { t.stop(); });
@@ -4249,6 +4343,13 @@ button:active { transform: scale(0.97); }
     }
     micState.analyser = null;
     micState.buffer = null;
+    micState.centered = null;
+    micState.yinDiff = null;
+    micState.yinCmnd = null;
+    micState.lastRms = 0;
+    micState.attackSkipUntil = 0;
+    micState.pendingFreq = 0;
+    micState.pendingCount = 0;
     micState.smoothedFreq = 0;
     micState.freqHistory = [];
   }
@@ -4315,16 +4416,31 @@ button:active { transform: scale(0.97); }
     micState.stream = stream;
     try {
       var source = ctx.createMediaStreamSource(stream);
+      // 60 Hz high-pass trims DC/rumble, 650 Hz low-pass removes hiss and upper harmonics.
+      var highpass = ctx.createBiquadFilter();
+      highpass.type = "highpass";
+      highpass.frequency.value = 60;
+      highpass.Q.value = 0.7;
+      var lowpass = ctx.createBiquadFilter();
+      lowpass.type = "lowpass";
+      lowpass.frequency.value = 650;
+      lowpass.Q.value = 0.7;
       var analyser = ctx.createAnalyser();
       analyser.fftSize = MIC_FFT_SIZE;
       analyser.smoothingTimeConstant = 0;
-      source.connect(analyser);   // analyser is not connected to speakers: no feedback
+      source.connect(highpass);
+      highpass.connect(lowpass);
+      lowpass.connect(analyser);  // never connected to ctx.destination: no feedback howl
       micState.ctx = ctx;
       micState.source = source;
+      micState.highpass = highpass;
+      micState.lowpass = lowpass;
       micState.analyser = analyser;
       micState.buffer = new Float32Array(analyser.fftSize);
-      micState.prefix = new Float64Array(analyser.fftSize + 1);
-      micState.corr = new Float32Array(Math.ceil(ctx.sampleRate / MIC_MIN_FREQ) + 4);
+      micState.centered = new Float32Array(analyser.fftSize);
+      var micMaxLag = Math.ceil(ctx.sampleRate / MIC_MIN_FREQ) + 3;
+      micState.yinDiff = new Float32Array(micMaxLag);
+      micState.yinCmnd = new Float32Array(micMaxLag);
       if (ctx.state === "suspended") {
         var rp = ctx.resume();
         if (rp && rp.catch) rp.catch(function () {});
@@ -4342,6 +4458,10 @@ button:active { transform: scale(0.97); }
     micState.listening = true;
     micState.lastUiAt = 0;
     micState.lastDetectedAt = 0;
+    micState.lastRms = 0;
+    micState.attackSkipUntil = 0;
+    micState.pendingFreq = 0;
+    micState.pendingCount = 0;
     micState.smoothedFreq = 0;
     micState.freqHistory = [];
     if (micToggleBtn) micToggleBtn.disabled = false;
@@ -4375,6 +4495,8 @@ button:active { transform: scale(0.97); }
         micState.targetIdx = idx;
         micState.smoothedFreq = 0;
         micState.freqHistory = [];
+        micState.pendingFreq = 0;
+        micState.pendingCount = 0;
         var pills = micPillsEl.querySelectorAll(".mic-pill");
         for (var i = 0; i < pills.length; i++) {
           var on = pills[i] === btn;
