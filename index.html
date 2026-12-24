@@ -5053,7 +5053,8 @@ button:active { transform: scale(0.97); }
 
   function handleMicError(err) {
     var name = (err && err.name) ? err.name : "";
-    var fallbackTip = micMode === "match"
+    var isMatch = micMode === "match";
+    var fallbackTip = isMatch
       ? "아래 ‘기준음 듣기’와 ‘쳤어요! 다음’ 버튼으로도 똑같이 연습할 수 있어요."
       : "위의 기준음 버튼으로도 계속 조율할 수 있어요.";
     var msg;
@@ -5066,8 +5067,8 @@ button:active { transform: scale(0.97); }
     } else {
       msg = "마이크를 켜지 못했어요. 실시간 마이크 기능은 Chrome에서 HTTPS 주소로 열 때 동작해요. " + fallbackTip;
     }
-    showMicMsg(msg);
-    if (micMode === "match") showMatchMsg(msg);
+    if (isMatch) showMatchMsg(msg);
+    else showMicMsg(msg);
   }
 
   function cleanupMicAudio() {
@@ -5219,7 +5220,7 @@ button:active { transform: scale(0.97); }
       cleanupMicAudio();
       micState.starting = false;
       micIdleUi();
-      showMicMsgBoth("마이크 소리를 분석하지 못했어요. 다시 한 번 눌러 보시고, 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.");
+      showMicMsgBoth("마이크 소리를 분석하지 못했어요. 다시 한 번 눌러 보시고, 기준음 버튼으로도 소리를 들으며 연습할 수 있어요.");
       return;
     }
 
