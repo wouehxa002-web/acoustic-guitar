@@ -1601,6 +1601,252 @@ button:active { transform: scale(0.97); }
   display: block;
 }
 
+/* TAB demo (playable one measure) */
+.tab-demo-col .num { fill: var(--ink); }
+.tab-demo-col .cnt { fill: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; }
+.tab-demo-col .cnt-bg { fill: var(--accent); opacity: 0; }
+.tab-demo-col.on .num { fill: var(--accent); }
+.tab-demo-col.on .cnt { fill: var(--accent-ink); }
+.tab-demo-col.on .cnt-bg { opacity: 1; }
+.tab-demo-btn { margin-top: 2px; }
+
+/* Score reading guide (악보 보는 법) */
+.score-lead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.score-subhead {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-subhead::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.score-example {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 12px 10px;
+  margin: 4px 0 10px;
+}
+.score-example svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.score-lyric-line {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  margin-bottom: 8px;
+}
+.score-lyric-line:last-of-type { margin-bottom: 0; }
+.syl {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 10px;
+  line-height: 1.25;
+}
+.syl .chord {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  min-height: 18px;
+  white-space: nowrap;
+}
+.syl .lyric {
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.score-caption {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+.score-caption strong { color: var(--ink-2); }
+.score-sym-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+.score-sym-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.score-chip {
+  flex: 0 0 auto;
+  min-width: 46px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rosewood);
+  background: var(--surface-wood);
+  border-radius: 8px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+@media (prefers-color-scheme: dark) {
+  .score-chip { color: #F5ECE0; }
+}
+.score-sym-desc {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.score-sym-desc strong { color: var(--ink); }
+.score-sym-desc code,
+.lesson-tips code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rosewood);
+  background: var(--surface-wood);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+@media (prefers-color-scheme: dark) {
+  .score-sym-desc code, .lesson-tips code { color: #F5ECE0; }
+}
+.note-table { margin: 8px 0 4px; }
+.note-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.note-row:last-child { border-bottom: none; }
+.note-row.note-head {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 0 0 3px;
+  border-bottom: 1px solid var(--line);
+}
+.note-glyph { display: flex; align-items: center; justify-content: center; }
+.note-glyph svg { width: 30px; height: 39px; display: block; }
+.note-label {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  font-weight: 600;
+}
+.note-label small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.tie-slur-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tie-slur-item {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.tie-slur-item svg { width: 100%; height: auto; display: block; margin-bottom: 2px; }
+.tie-slur-item strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.strum-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 6px 8px;
+  margin: 6px 0 4px;
+  text-align: center;
+}
+.strum-arrow {
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.strum-arrow.down { color: var(--accent); }
+.strum-arrow.up { color: var(--sage); }
+.strum-arrow.rest { color: var(--ink-3); opacity: 0.55; }
+.strum-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-3);
+  padding-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+.strum-count.beat { color: var(--ink); font-weight: 700; }
+
+/* Score shortcut card on the first tab */
+.score-shortcut {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  min-height: 56px;
+  box-shadow: var(--shadow);
+}
+.score-shortcut-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.score-shortcut-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.score-shortcut-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.score-shortcut-go {
+  flex: 0 0 auto;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Small legend under the chord board */
+.board-legend {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #F0DCC4;
+  margin-top: 8px;
+}
+
 /* Gear checklist */
 .gear-progress {
   font-family: "JetBrains Mono", monospace;
@@ -1848,6 +2094,14 @@ button:active { transform: scale(0.97); }
 
   <!-- TAB 1: 기초 -->
   <section class="panel active" id="panel-basics">
+    <button type="button" class="score-shortcut" id="score-shortcut">
+      <span class="score-shortcut-text">
+        <span class="score-shortcut-title">악보 보는 법</span>
+        <span class="score-shortcut-sub">코드표 ○·× · 가사 위 코드 · TAB · 음표·박자 · 리듬 기호</span>
+      </span>
+      <span class="score-shortcut-go" aria-hidden="true">→</span>
+    </button>
+
     <div class="section-title">
       <span>표준 튜닝 소리</span>
       <span class="section-sub">눌러서 같은 음으로 맞춰 보세요</span>
@@ -1978,6 +2232,7 @@ button:active { transform: scale(0.97); }
             </div>
             <div class="chord-svg-holder" id="cd-svg"></div>
             <div class="board-hint">줄을 직접 누르면 그 줄만 소리가 나요</div>
+            <div class="board-legend">위 <strong>○</strong> = 그대로 치는 줄(개방현) · <strong>×</strong> = 안 치는 줄(뮤트)<br>색 점 숫자 = 왼손 손가락 (1검지·2중지·3약지·4새끼) · 왼쪽 숫자 = 프렛</div>
           </div>
           <div class="chord-actions">
             <button class="btn btn-primary" style="flex:1" id="btn-strum">소리 듣기</button>
@@ -2100,24 +2355,17 @@ button:active { transform: scale(0.97); }
   <!-- TAB 5: 백과 -->
   <section class="panel" id="panel-encyclopedia">
     <div class="section-title">
+      <span>악보 보는 법</span>
+      <span class="section-sub">코드표 · 가사 코드 · TAB · 음표 · 리듬</span>
+    </div>
+    <p class="score-lead">악보는 ‘무엇을(코드) · 어디를(줄·프렛) · 언제(박자)’ 알려 주는 지도예요. 아래 카드를 하나씩 눌러 펼쳐 보세요.</p>
+    <div id="score-guide-list"></div>
+
+    <div class="section-title">
       <span>기초 주법 &amp; 테크닉</span>
       <span class="section-sub">눌러서 펼쳐 보세요</span>
     </div>
     <div id="tech-list"></div>
-
-    <div class="section-title">
-      <span>타브(TAB) 악보 읽는 법</span>
-      <span class="section-sub">6줄 악보가 어렵지 않아요</span>
-    </div>
-    <div class="card" id="tab-guide-card">
-      <div class="tab-svg-holder" id="tab-svg-holder"></div>
-      <ul class="lesson-tips" style="margin-bottom:0;">
-        <li><strong>줄 순서:</strong> 맨 위가 가장 얇은 1번 줄(e), 맨 아래가 가장 두꺼운 6번 줄(E)이에요. 기타를 안고 내려다보는 순서와 같아요.</li>
-        <li><strong>숫자:</strong> 프렛 번호예요. <strong>0</strong>은 아무것도 안 누르고 그냥 튕기는 <strong>개방현</strong>이에요.</li>
-        <li><strong>세로로 쌓인 숫자:</strong> 여러 줄을 동시에 함께 쳐요(코드).</li>
-        <li><strong>h / p / / :</strong> 해머링온·풀링오프·슬라이드 같은 연결 주법이에요. 바로 위 테크닉 카드에서 자세히 봐요.</li>
-      </ul>
-    </div>
 
     <div class="section-title">
       <span>필수 준비물 체크리스트</span>
@@ -4765,6 +5013,387 @@ button:active { transform: scale(0.97); }
     return parts.join("");
   }
 
+  // ===== Encyclopedia: score reading guide builders =====
+  // C chord arpeggio demo in one 4/4 measure (8 eighth notes)
+  var TAB_DEMO_NOTES = [
+    { str: 5, fret: 3 },
+    { str: 4, fret: 2 },
+    { str: 3, fret: 0 },
+    { str: 2, fret: 1 },
+    { str: 1, fret: 0 },
+    { str: 2, fret: 1 },
+    { str: 3, fret: 0 },
+    { str: 4, fret: 2 }
+  ];
+
+  function buildTabDemoSVG() {
+    var w = 360, h = 196;
+    var left = 34, right = 348;
+    var top = 36, gap = 20;
+    var firstX = 58, step = 38;
+    var counts = ["1", "&", "2", "&", "3", "&", "4", "&"];
+    var names = ["e", "B", "G", "D", "A", "E"];
+    var p = ['<svg viewBox="0 0 ' + w + ' ' + h + '" id="tab-demo-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C 코드 아르페지오 한 마디 타브 악보 예시">'];
+
+    // measure bar lines
+    p.push('<line x1="' + left + '" y1="20" x2="' + left + '" y2="146" stroke="var(--ink-3)" stroke-opacity="0.45" stroke-width="2"/>');
+    p.push('<line x1="' + right + '" y1="20" x2="' + right + '" y2="146" stroke="var(--ink-3)" stroke-opacity="0.45" stroke-width="1.5"/>');
+
+    // strings (top = 1st thin e, bottom = 6th thick E)
+    for (var i = 0; i < 6; i++) {
+      var y = top + i * gap;
+      p.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="' + (i >= 4 ? 1.8 : 1.1) + '"/>');
+      p.push('<text x="' + (left - 14) + '" y="' + (y + 4) + '" font-size="11" font-weight="700" fill="var(--ink-2)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + names[i] + '</text>');
+    }
+
+    // eighth-note beam and stems
+    p.push('<line x1="' + (firstX - 7) + '" y1="16" x2="' + (firstX + 7 * step + 7) + '" y2="16" stroke="var(--ink-2)" stroke-width="3" stroke-linecap="round"/>');
+
+    for (var j = 0; j < TAB_DEMO_NOTES.length; j++) {
+      var n = TAB_DEMO_NOTES[j];
+      var cx = firstX + j * step;
+      var ny = top + (n.str - 1) * gap;
+      p.push('<g class="tab-demo-col" data-col="' + j + '">');
+      p.push('<line x1="' + cx + '" y1="16" x2="' + cx + '" y2="28" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round"/>');
+      p.push('<rect x="' + (cx - 8) + '" y="' + (ny - 9.5) + '" width="16" height="17" rx="4" fill="var(--surface-2)"/>');
+      p.push('<text class="num" x="' + cx + '" y="' + (ny + 5) + '" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">' + n.fret + '</text>');
+      p.push('<circle class="cnt-bg" cx="' + cx + '" cy="168" r="11"/>');
+      p.push('<text class="cnt" x="' + cx + '" y="172" text-anchor="middle">' + (counts[j] === "&" ? "&amp;" : counts[j]) + '</text>');
+      p.push('</g>');
+    }
+
+    p.push('</svg>');
+    return p.join("");
+  }
+
+  var tabDemoTimers = [];
+  function setTabDemoCol(idx) {
+    var svg = document.getElementById("tab-demo-svg");
+    if (!svg) return;
+    var cols = svg.querySelectorAll(".tab-demo-col");
+    for (var i = 0; i < cols.length; i++) {
+      cols[i].classList.toggle("on", i === idx);
+    }
+  }
+  function playTabDemo() {
+    tabDemoTimers.forEach(function (t) { clearTimeout(t); });
+    tabDemoTimers = [];
+    var step = 0.36;
+    for (var i = 0; i < TAB_DEMO_NOTES.length; i++) {
+      var n = TAB_DEMO_NOTES[i];
+      var os = OPEN_STRINGS[6 - n.str];
+      if (!os) continue;
+      var freq = os.freq * Math.pow(2, n.fret / 12);
+      playPluck(freq, i * step, 0.3);
+      (function (idx) {
+        tabDemoTimers.push(setTimeout(function () { setTabDemoCol(idx); }, Math.round(idx * step * 1000)));
+      })(i);
+    }
+    tabDemoTimers.push(setTimeout(function () { setTabDemoCol(-1); }, Math.round(TAB_DEMO_NOTES.length * step * 1000) + 150));
+  }
+
+  // Note / rest glyph icons for the music-theory table
+  function noteIconSVG(kind) {
+    var ink = "var(--ink)";
+    function head(filled, cx, cy) {
+      return filled
+        ? '<ellipse cx="' + cx + '" cy="' + cy + '" rx="8.5" ry="6.2" fill="' + ink + '" transform="rotate(-18 ' + cx + ' ' + cy + ')"/>'
+        : '<ellipse cx="' + cx + '" cy="' + cy + '" rx="8.5" ry="6.2" fill="none" stroke="' + ink + '" stroke-width="2.3" transform="rotate(-18 ' + cx + ' ' + cy + ')"/>';
+    }
+    function stem(x, yTop, yBot) {
+      return '<line x1="' + x + '" y1="' + yBot + '" x2="' + x + '" y2="' + yTop + '" stroke="' + ink + '" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    function flag(x, y) {
+      return '<path d="M' + x + ' ' + y + ' C' + (x + 5) + ' ' + (y + 2) + ' ' + (x + 9) + ' ' + (y + 6) + ' ' + (x + 8) + ' ' + (y + 13) + ' C' + (x + 7) + ' ' + (y + 8) + ' ' + (x + 4) + ' ' + (y + 5) + ' ' + x + ' ' + (y + 4) + ' Z" fill="' + ink + '"/>';
+    }
+    var body = "";
+    switch (kind) {
+      case "whole":
+        body = '<ellipse cx="20" cy="30" rx="12" ry="8" fill="none" stroke="' + ink + '" stroke-width="3" transform="rotate(-16 20 30)"/>';
+        break;
+      case "half":
+        body = head(false, 15, 35) + stem(22.5, 9, 34);
+        break;
+      case "quarter":
+        body = head(true, 15, 35) + stem(22.5, 9, 34);
+        break;
+      case "eighth":
+        body = head(true, 15, 35) + stem(22.5, 9, 34) + flag(22.5, 9);
+        break;
+      case "sixteenth":
+        body = head(true, 15, 35) + stem(22.5, 9, 34) + flag(22.5, 8) + flag(22.5, 16);
+        break;
+      case "r-whole":
+        body = '<line x1="7" y1="22" x2="33" y2="22" stroke="' + ink + '" stroke-width="2"/><rect x="14" y="22" width="12" height="6" rx="1" fill="' + ink + '"/>';
+        break;
+      case "r-half":
+        body = '<line x1="7" y1="28" x2="33" y2="28" stroke="' + ink + '" stroke-width="2"/><rect x="14" y="22" width="12" height="6" rx="1" fill="' + ink + '"/>';
+        break;
+      case "r-quarter":
+        body = '<path d="M20 8 L28 18 C24 21 21 24 27 29 L19 36 C26 39 26 44 17 46" fill="none" stroke="' + ink + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+        break;
+      case "r-eighth":
+        body = '<path d="M26 10 L19 32" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M26 10 C23 13 20 14 16 16" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<circle cx="16" cy="20" r="3" fill="' + ink + '"/>';
+        break;
+      case "r-sixteenth":
+        body = '<path d="M28 8 L18 38" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M28 8 C25 11 22 12 19 13" fill="none" stroke="' + ink + '" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="17" r="2.6" fill="' + ink + '"/>' +
+          '<path d="M28 19 C25 22 22 23 20 24" fill="none" stroke="' + ink + '" stroke-width="2.3" stroke-linecap="round"/><circle cx="20" cy="28" r="2.6" fill="' + ink + '"/>';
+        break;
+    }
+    return '<svg viewBox="0 0 40 52" aria-hidden="true">' + body + '</svg>';
+  }
+
+  // Tie vs slur comparison
+  function buildTieSlurHTML() {
+    var ink = "var(--ink)";
+    function note(cx, cy) {
+      return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="8" ry="5.8" fill="' + ink + '" transform="rotate(-18 ' + cx + ' ' + cy + ')"/>' +
+        '<line x1="' + (cx + 7.5) + '" y1="' + (cy - 1.5) + '" x2="' + (cx + 7.5) + '" y2="' + (cy - 26) + '" stroke="' + ink + '" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    var tie = '<svg viewBox="0 0 150 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      note(42, 42) + note(98, 42) +
+      '<path d="M31 54 Q70 70 109 54" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>';
+    var slur = '<svg viewBox="0 0 150 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      note(40, 46) + note(102, 30) +
+      '<path d="M28 36 Q68 2 114 20" fill="none" stroke="var(--sage)" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>';
+    return '<div class="tie-slur-grid">' +
+      '<div class="tie-slur-item">' + tie + '<strong>붙임줄(타이)</strong>같은 높이의 두 음 → 한 번만 치고 두 길이를 합쳐요</div>' +
+      '<div class="tie-slur-item">' + slur + '<strong>이음줄(슬러)</strong>다른 높이의 여러 음 → 부드럽게 이어요</div>' +
+      '</div>';
+  }
+
+  // Chord chart (fretboard diagram) reading SVG — C chord example
+  function buildChordGuideSVG() {
+    var w = 360, h = 268;
+    var left = 102, right = 252, top = 74, frets = 4, bottom = 234;
+    var colGap = (right - left) / 5;
+    var rowGap = (bottom - top) / frets;
+    var strNames = ["E", "A", "D", "G", "B", "e"];
+    var cFrets = [-1, 3, 2, 0, 1, 0];
+    var cFingers = [0, 3, 2, 0, 1, 0];
+    var fingerColors = { 1: "var(--dot-1)", 2: "var(--dot-2)", 3: "var(--dot-3)", 4: "var(--dot-4)" };
+    var p = ['<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C 코드표 읽는 법 예시: 6번 줄 ×, 3번 줄과 1번 줄 ○">'];
+
+    // callouts
+    p.push('<text x="6" y="34" font-size="13" font-weight="700" fill="var(--accent)">× = 안 쳐요</text>');
+    p.push('<text x="354" y="34" font-size="13" font-weight="700" fill="var(--sage)" text-anchor="end">○ = 그대로 쳐요</text>');
+
+    // fret numbers on the left
+    for (var f = 1; f <= frets; f++) {
+      var fy = top + (f - 0.5) * rowGap + 4;
+      p.push('<text x="80" y="' + fy + '" font-size="12" font-weight="700" fill="var(--ink-3)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + f + '</text>');
+    }
+
+    // nut (thick bar at the top)
+    p.push('<rect x="' + (left - 3) + '" y="' + (top - 9) + '" width="' + (right - left + 6) + '" height="9" rx="3" fill="var(--ink)"/>');
+
+    // fret wires
+    for (var fw = 1; fw <= frets; fw++) {
+      var wy = top + fw * rowGap;
+      p.push('<line x1="' + left + '" y1="' + wy + '" x2="' + right + '" y2="' + wy + '" stroke="var(--fret)" stroke-width="2"/>');
+    }
+
+    // strings + open/mute markers
+    for (var s = 0; s < 6; s++) {
+      var sx = left + s * colGap;
+      var thick = (2.4 - s * 0.28).toFixed(1);
+      p.push('<line x1="' + sx + '" y1="' + top + '" x2="' + sx + '" y2="' + bottom + '" stroke="var(--ink-3)" stroke-opacity="0.6" stroke-width="' + thick + '"/>');
+      p.push('<text x="' + sx + '" y="' + (bottom + 18) + '" font-size="11" font-weight="700" fill="var(--ink-2)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + strNames[s] + '</text>');
+      var fv = cFrets[s];
+      if (fv === -1) {
+        p.push('<text x="' + sx + '" y="' + (top - 18) + '" font-size="19" font-weight="700" fill="var(--accent)" text-anchor="middle">×</text>');
+      } else if (fv === 0) {
+        p.push('<circle cx="' + sx + '" cy="' + (top - 26) + '" r="8" fill="none" stroke="var(--sage)" stroke-width="2.5"/>');
+      }
+    }
+
+    // finger dots
+    for (var i = 0; i < 6; i++) {
+      var fr = cFrets[i];
+      if (fr > 0) {
+        var dx = left + i * colGap;
+        var dy = top + (fr - 0.5) * rowGap;
+        var col = fingerColors[cFingers[i]] || "var(--dot-1)";
+        p.push('<circle cx="' + dx + '" cy="' + dy + '" r="12" fill="' + col + '" stroke="var(--surface-2)" stroke-width="2"/>');
+        p.push('<text x="' + dx + '" y="' + (dy + 4.5) + '" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">' + cFingers[i] + '</text>');
+      }
+    }
+
+    p.push('<text x="' + ((left + right) / 2) + '" y="' + (h - 4) + '" font-size="11" fill="var(--ink-3)" text-anchor="middle">C 코드 예시 — 왼쪽 6번 줄(E) → 오른쪽 1번 줄(e)</text>');
+    p.push('</svg>');
+    return p.join("");
+  }
+
+  // 8-beat strum pattern grid
+  function buildStrumGridHTML() {
+    var arrows = ["down", "rest", "down", "up", "rest", "up", "down", "up"];
+    var counts = ["1", "&", "2", "&", "3", "&", "4", "&"];
+    var glyph = { down: "↓", up: "↑", rest: "·" };
+    var h = ['<div class="strum-grid" role="img" aria-label="8비트 기본 스트로크: 1 다운, 2 다운, 2와 업, 3과 업, 4 다운, 4와 업">'];
+    for (var i = 0; i < 8; i++) {
+      h.push('<span class="strum-arrow ' + arrows[i] + '">' + glyph[arrows[i]] + '</span>');
+    }
+    for (var j = 0; j < 8; j++) {
+      h.push('<span class="strum-count' + (counts[j] !== "&" ? " beat" : "") + '">' + (counts[j] === "&" ? "&amp;" : counts[j]) + '</span>');
+    }
+    h.push('</div>');
+    return h.join("");
+  }
+
+  // ===== Encyclopedia: 악보 보는 법 =====
+  var SCORE_GUIDES = [
+    {
+      title: "코드표(지판 그림) 읽는 법",
+      sub: "○ · × · 손가락 번호 · 프렛",
+      sym: "○ ×",
+      body:
+        '<div class="score-example">' + buildChordGuideSVG() + '</div>' +
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="score-chip">○</span><span class="score-sym-desc"><strong>개방현</strong> — 왼손으로 누르지 않고 <strong>그대로 함께 치는 줄</strong>이에요. C 코드에서는 3번 줄(솔)과 1번 줄(미)이에요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">×</span><span class="score-sym-desc"><strong>뮤트</strong> — <strong>치지 않는 줄</strong>(또는 소리를 막는 줄)이에요. C 코드에서는 맨 왼쪽 6번 줄(굵은 E)을 치지 않아요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">1 2 3 4</span><span class="score-sym-desc"><strong>왼손 손가락 번호</strong> — 색 동그라미 속 숫자는 손가락이에요. <code>1</code>=검지, <code>2</code>=중지, <code>3</code>=약지, <code>4</code>=새끼.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">굵은 줄</span><span class="score-sym-desc"><strong>너트</strong> — 지판 맨 위 굵은 가로줄이에요. 여기서부터 1프렛, 2프렛… 으로 세요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">왼쪽 1 2 3</span><span class="score-sym-desc"><strong>프렛 위치</strong> — 줄 옆 숫자는 몇 번째 프렛인지 알려 줘요. C 코드: 5번 줄 <code>3</code>프렛(약지), 4번 줄 <code>2</code>프렛(중지), 2번 줄 <code>1</code>프렛(검지).</span></div>' +
+        '</div>' +
+        '<div class="score-caption">줄은 왼쪽이 <strong>6번 줄(가장 굵은 E)</strong>, 오른쪽이 <strong>1번 줄(가장 얇은 e)</strong>예요. 위에서부터 A·D·G·B 순서.</div>' +
+        '<div class="acc-tip"><strong>C 코드 정리</strong> 6번 줄 ×(안 침) · 5번 줄 3프렛 · 4번 줄 2프렛 · 3번 줄 ○ · 2번 줄 1프렛 · 1번 줄 ○ — 5번 줄부터 1번 줄까지만 치면 돼요.</div>'
+    },
+    {
+      title: "코드 악보 읽기 (가사 + 코드)",
+      sub: "가사 위 코드가 바뀌는 순간",
+      sym: "G Em",
+      body:
+        '<div class="score-example" aria-label="가사 위에 코드가 적힌 코드 악보 예시">' +
+          '<div class="score-lyric-line">' +
+            '<span class="syl"><span class="chord">G</span><span class="lyric">아침</span></span>' +
+            '<span class="syl"><span class="chord"></span><span class="lyric">햇살에</span></span>' +
+            '<span class="syl"><span class="chord">Em</span><span class="lyric">눈을</span></span>' +
+            '<span class="syl"><span class="chord"></span><span class="lyric">뜨면</span></span>' +
+          '</div>' +
+          '<div class="score-lyric-line">' +
+            '<span class="syl"><span class="chord">C</span><span class="lyric">기타를</span></span>' +
+            '<span class="syl"><span class="chord"></span><span class="lyric">안고</span></span>' +
+            '<span class="syl"><span class="chord">D7</span><span class="lyric">앉아요</span></span>' +
+          '</div>' +
+          '<div class="score-caption">코드는 부르는 글자 바로 위에 있어요. ‘아침’의 ‘아’에서 G, ‘눈을’의 ‘눈’에서 Em으로 바꿔 잡아요.</div>' +
+        '</div>' +
+        '<ul class="lesson-tips">' +
+          '<li><strong>바꾸는 타이밍:</strong> 코드는 바로 아래 <strong>글자를 부르는 순간</strong> 바꿔 잡아요. 글자와 글자 사이에 걸쳐 있으면 왼쪽 글자에서 바꿔요.</li>' +
+          '<li><strong>한 코드가 4박을 채우면:</strong> 한 번 잡고 그 마디 내내 리듬을 쳐요. 코드가 마디 중간에 바뀌면 그 글자에서 바꿔요.</li>' +
+          '<li><strong>코드가 하나도 없는 줄:</strong> 앞 코드를 그대로 이어 쳐요.</li>' +
+        '</ul>' +
+        '<div class="score-subhead">코드 기호 한눈에 보기</div>' +
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="score-chip">m</span><span class="score-sym-desc"><strong>마이너</strong> — 조금 어둡고 부드러운 느낌. <code>Em</code> = E 마이너.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">7</span><span class="score-sym-desc"><strong>세븐스</strong> — 긴장감을 더해 다음 코드로 넘어가고 싶게 해요. <code>G7</code>, <code>D7</code>.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">maj7</span><span class="score-sym-desc"><strong>메이저 세븐</strong> — 몽글몽글 포근한 느낌. <code>Cmaj7</code>.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">m7</span><span class="score-sym-desc"><strong>마이너 세븐</strong> — 마이너에 7음이 더해진 코드. <code>Am7</code>, <code>Em7</code>.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">sus4</span><span class="score-sym-desc"><strong>서스포</strong> — 매달린 듯한 느낌. <code>Dsus4</code> → <code>D</code>로 풀리면 안정돼요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">add9</span><span class="score-sym-desc"><strong>애드나인</strong> — 원래 코드에 9도(2도) 음을 하나 더한 코드. <code>Cadd9</code>.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">G/B</span><span class="score-sym-desc"><strong>슬래시 코드</strong> — 앞의 G는 코드, 뒤의 B는 <strong>베이스 음</strong>이에요. 6번 줄 대신 5번 줄 2프렛(B)을 눌러 G 코드를 잡고, 오른손은 그 베이스(5번 줄)부터 시작해요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip"># / b</span><span class="score-sym-desc"><strong>샵 / 플랫</strong> — 반음 올리기(#) / 내리기(b). <code>F#</code>, <code>Bb</code>.</span></div>' +
+        '</div>' +
+        '<div class="score-subhead">진행 · 반복 기호</div>' +
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="score-chip">|</span><span class="score-sym-desc"><strong>마디선</strong> — 세로선 하나가 한 마디의 경계예요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">||: :||</span><span class="score-sym-desc"><strong>도돌이표(반복)</strong> — :|| 를 만나면 :|| 뒤의 처음으로 돌아가 그 사이를 두 번 연주해요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">1. 2.</span><span class="score-sym-desc"><strong>엔딩</strong> — 첫 번째 반복은 1번 칸, 두 번째 반복은 1번을 건너뛰고 2번 칸을 연주해요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">D.C.</span><span class="score-sym-desc"><strong>처음으로</strong> — Da Capo. 곡 맨 처음으로 돌아가요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">D.S.</span><span class="score-sym-desc"><strong>표시로</strong> — Dal Segno. 악보에 있는 ‘세뇨’ 표시가 있는 곳으로 돌아가요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">Coda</span><span class="score-sym-desc"><strong>코다</strong> — 곡의 끝부분으로 건너뛰는 구간. ‘To Coda’를 만나면 코다 표시로 건너뛰어요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">Fine</span><span class="score-sym-desc"><strong>끝</strong> — D.C.·D.S.로 돌아온 뒤 Fine에서 멈춰요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">%</span><span class="score-sym-desc"><strong>앞 마디 반복</strong> — 바로 앞 마디를 똑같이 한 번 더 쳐요.</span></div>' +
+        '</div>'
+    },
+    {
+      title: "타브(TAB) 악보 읽기",
+      sub: "6줄 · 숫자 · 자주 쓰는 기호",
+      sym: "TAB",
+      body:
+        '<div class="tab-svg-holder">' + buildTabSVG() + '</div>' +
+        '<ul class="lesson-tips">' +
+          '<li><strong>줄 순서:</strong> 맨 위가 가장 얇은 <strong>1번 줄(e)</strong>, 맨 아래가 가장 두꺼운 <strong>6번 줄(E)</strong>예요. 기타를 안고 내려다보는 방향과 같아요.</li>' +
+          '<li><strong>숫자:</strong> <strong>프렛 번호</strong>예요. <strong>0</strong>은 아무것도 안 누르고 튕기는 <strong>개방현</strong>.</li>' +
+          '<li><strong>같은 위치에 세로로 쌓인 숫자:</strong> 여러 줄을 동시에 함께 쳐요(화음).</li>' +
+          '<li><strong>왼쪽에서 오른쪽으로:</strong> 숫자가 나온 순서대로 쳐요.</li>' +
+        '</ul>' +
+        '<div class="score-subhead">자주 나오는 기호</div>' +
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="score-chip">h</span><span class="score-sym-desc"><strong>해머링온</strong> — <code>5h7</code>: 5를 튕긴 뒤 7을 왼손으로 망치처럼 내리쳐요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">p</span><span class="score-sym-desc"><strong>풀링오프</strong> — <code>7p5</code>: 7을 살짝 당겨 떼며 5 소리를 이어요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">/ \\</span><span class="score-sym-desc"><strong>슬라이드</strong> — <code>5/7</code>은 누른 채 7로 밀기(올라가기), <code>7\\5</code>는 5로 미끄러뜨리기(내려가기).</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">b</span><span class="score-sym-desc"><strong>벤딩</strong> — <code>7b</code>: 줄을 옆으로 당겨 소리를 올려요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">~</span><span class="score-sym-desc"><strong>비브라토</strong> — 누른 채 줄을 살짝 흔들어 떨리는 소리를 내요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">x</span><span class="score-sym-desc"><strong>뮤트 · 척</strong> — 손바닥으로 줄을 막아 ‘탁’ 소리만 내요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">〈12〉</span><span class="score-sym-desc"><strong>하모닉스</strong> — 프렛을 꾹 누르지 않고 살짝 얹기만 해요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">P.M.</span><span class="score-sym-desc"><strong>팜뮤트</strong> — 표시 구간은 오른손 옆면을 브릿지에 얹고 둥둥 먹먹하게 쳐요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">아르페지오</span><span class="score-sym-desc">세로로 쌓인 숫자를 한꺼번에 말고 <strong>낮은 줄부터 하나씩 차례로</strong> 뜯어요(아래 예시).</span></div>' +
+        '</div>' +
+        '<div class="score-subhead">한 마디 직접 들어 보기 — C 코드 아르페지오</div>' +
+        '<div class="score-example">' + buildTabDemoSVG() + '</div>' +
+        '<div class="score-caption" style="margin:-2px 0 10px;">5번 줄 3프렛(C)부터 4 → 3 → 2 → 1번 줄로 하나씩 올라갔다가 다시 내려와요. 8분음표 8개 = 4박 한 마디예요.</div>' +
+        '<button type="button" class="btn btn-primary btn-sm tab-demo-btn" data-tab-demo>▶ 이 한 마디 소리로 듣기</button>'
+    },
+    {
+      title: "오선보 박자 · 음표 · 쉼표",
+      sub: "박자표 읽기와 음표 길이 비교",
+      sym: "♩=1",
+      body:
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="score-chip">4/4</span><span class="score-sym-desc"><strong>4분음표가 1박, 한 마디에 4박</strong> — 가장 흔한 박자표(두-엉, 세-엉).</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">3/4</span><span class="score-sym-desc"><strong>4분음표가 1박, 한 마디에 3박</strong> — 왈츠의 ‘쿵-짝-짝’.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">6/8</span><span class="score-sym-desc"><strong>8분음표가 1박, 한 마디에 6박</strong> — ‘쿵-짝-짝, 쿵-짝-짝’ 하고 2박처럼 크게 묶어 느껴요.</span></div>' +
+        '</div>' +
+        '<div class="score-caption" style="margin-top:2px;">박자표의 <strong>위 숫자</strong> = 한 마디의 박 수, <strong>아래 숫자</strong> = 1박을 세는 기준 음표(4 = 4분음표).</div>' +
+        '<div class="note-table" role="table" aria-label="음표와 쉼표 길이 비교">' +
+          '<div class="note-row note-head"><span></span><span>음표</span><span></span><span>쉼표 (같은 길이)</span></div>' +
+          '<div class="note-row"><span class="note-glyph">' + noteIconSVG("whole") + '</span><span class="note-label">온음표<small>4박</small></span><span class="note-glyph">' + noteIconSVG("r-whole") + '</span><span class="note-label">온쉼표<small>4박</small></span></div>' +
+          '<div class="note-row"><span class="note-glyph">' + noteIconSVG("half") + '</span><span class="note-label">2분음표<small>2박</small></span><span class="note-glyph">' + noteIconSVG("r-half") + '</span><span class="note-label">2분쉼표<small>2박</small></span></div>' +
+          '<div class="note-row"><span class="note-glyph">' + noteIconSVG("quarter") + '</span><span class="note-label">4분음표<small>1박</small></span><span class="note-glyph">' + noteIconSVG("r-quarter") + '</span><span class="note-label">4분쉼표<small>1박</small></span></div>' +
+          '<div class="note-row"><span class="note-glyph">' + noteIconSVG("eighth") + '</span><span class="note-label">8분음표<small>반 박 (½박)</small></span><span class="note-glyph">' + noteIconSVG("r-eighth") + '</span><span class="note-label">8분쉼표<small>½박</small></span></div>' +
+          '<div class="note-row"><span class="note-glyph">' + noteIconSVG("sixteenth") + '</span><span class="note-label">16분음표<small>반의 반 박 (¼박)</small></span><span class="note-glyph">' + noteIconSVG("r-sixteenth") + '</span><span class="note-label">16분쉼표<small>¼박</small></span></div>' +
+        '</div>' +
+        '<div class="score-subhead">점음표 · 붙임줄 · 이음줄</div>' +
+        '<ul class="lesson-tips">' +
+          '<li><strong>점음표</strong> — 음표 오른쪽에 점(·)이 붙으면 <strong>원래 길이의 절반을 더해요</strong>. 점4분음표 = 1 + 반 = <strong>1.5박</strong>, 점2분음표 = 2 + 1 = <strong>3박</strong>.</li>' +
+          '<li><strong>붙임줄(타이)</strong> — 같은 높이의 두 음을 곡선으로 이어 <strong>한 음처럼 길게</strong>. 두 번째 음은 다시 치지 않아요.</li>' +
+          '<li><strong>이음줄(슬러)</strong> — <strong>다른 높이</strong>의 여러 음을 부드럽게 이어 친다는 표시(해머링·풀링 등).</li>' +
+        '</ul>' +
+        '<div class="score-example">' + buildTieSlurHTML() + '</div>'
+    },
+    {
+      title: "리듬 · 스트로크 기호",
+      sub: "8비트 기본 스트로크 한 마디",
+      sym: "↓ ↑",
+      body:
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="score-chip">↓</span><span class="score-sym-desc"><strong>다운</strong> — 위에서 아래로, 보통 박의 앞부분에서 세게 쳐요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">↑</span><span class="score-sym-desc"><strong>업</strong> — 아래에서 위로, 가볍게 쳐요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">&gt;</span><span class="score-sym-desc"><strong>강세(엑센트)</strong> — 그 박을 콕 세게 쳐요.</span></div>' +
+          '<div class="score-sym-row"><span class="score-chip">X</span><span class="score-sym-desc"><strong>커팅 · 퍼커시브 뮤트</strong> — 손바닥으로 줄을 ‘탁’ 막아 짧게 끊어요.</span></div>' +
+        '</div>' +
+        '<div class="score-subhead">8비트 기본 스트로크 (1마디)</div>' +
+        buildStrumGridHTML() +
+        '<div class="score-caption">손은 1 &amp; 2 &amp; 3 &amp; 4 &amp; 내내 위아래로 흔들어요. <strong>·</strong> 칸은 손만 공중에서 지나가고 줄은 치지 않아요. 4비트는 ‘↓ ↓ ↓ ↓’(1 2 3 4)로 더 단순해요.</div>'
+    },
+    {
+      title: "실전 팁 — 악보 처음 볼 때",
+      sub: "읽는 순서와 카포 표기",
+      sym: "Tip",
+      body:
+        '<ul class="lesson-tips" style="margin-bottom:0;">' +
+          '<li><strong>읽는 순서:</strong> ① 박자표(4/4 등)와 템포(분당 박 수, 예: 80) 확인 → ② 코드만 천천히 바꿔 보기 → ③ 리듬·스트로크 붙이기.</li>' +
+          '<li><strong>카포 표기 <code>Capo 2</code>:</strong> 2프렛에 카포를 끼우고, 악보의 코드 모양을 <strong>카포에서부터</strong> 그대로 잡아요. 소리는 반음 2개 높게 나요(기초 탭의 카포 변환기에서 실제 키를 확인).</li>' +
+          '<li><strong>반복 기호:</strong> D.C.·도돌이표·1. 2. 엔딩은 펜으로 먼저 표시해 두면 길을 잃지 않아요.</li>' +
+        '</ul>'
+    }
+  ];
+
   // ===== Encyclopedia: gear checklist =====
   var GEAR_ITEMS = [
     { id: "tuner", name: "튜너", desc: "클립형 튜너 또는 이 앱의 실시간 마이크 튜너로 늘 조율해서 쳐요." },
@@ -5160,8 +5789,23 @@ button:active { transform: scale(0.97); }
   initCapo();
   buildAccordion("tech-list", TECHNIQUES, true);
   buildAccordion("care-list", CARE_ITEMS, false);
-  var tabSvgHolder = document.getElementById("tab-svg-holder");
-  if (tabSvgHolder) tabSvgHolder.innerHTML = buildTabSVG();
+  buildAccordion("score-guide-list", SCORE_GUIDES, true);
+  var scoreListEl = document.getElementById("score-guide-list");
+  if (scoreListEl) {
+    scoreListEl.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== scoreListEl) {
+        if (t.getAttribute && t.getAttribute("data-tab-demo") !== null) { playTabDemo(); return; }
+        t = t.parentNode;
+      }
+    });
+  }
+  var scoreShortcutEl = document.getElementById("score-shortcut");
+  if (scoreShortcutEl) {
+    scoreShortcutEl.addEventListener("click", function () {
+      switchTab("encyclopedia");
+    });
+  }
   renderGear();
   var glossaryInput = document.getElementById("glossary-search");
   if (glossaryInput) glossaryInput.addEventListener("input", renderGlossary);

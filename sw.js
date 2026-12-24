@@ -1,4 +1,4 @@
-const CACHE_NAME = "acoustic-guitar-v4";
+const CACHE_NAME = "acoustic-guitar-v5";
 const ASSETS = [
   "./",
   "./index.html",
