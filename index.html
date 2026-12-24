@@ -996,6 +996,52 @@ button:active { transform: scale(0.97); }
   align-items: center;
   justify-content: space-between;
 }
+.song-section { margin-top: 10px; }
+.song-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.song-section-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.song-section-note {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.song-section .bar-grid { margin: 6px 0 10px; }
+.song-tab-box {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 10px 10px 12px;
+  margin: 10px 0 4px;
+}
+.song-tab-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.song-tab-holder { margin-bottom: 6px; }
+.song-tab-holder svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.song-tab-caption {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.song-tab-btn { margin-top: 0; }
 
 .prompt-link {
   display: flex;
@@ -2460,7 +2506,7 @@ button:active { transform: scale(0.97); }
       <div class="progress-row">
         <span class="prog-pill">기초 <strong id="prog-lessons">0/4</strong></span>
         <span class="prog-pill">코드 <strong id="prog-chords">0/12</strong></span>
-        <span class="prog-pill">연습곡 <strong id="prog-songs">0/6</strong></span>
+        <span class="prog-pill">연습곡 <strong id="prog-songs">0/11</strong></span>
         <span class="prog-pill">코스 <strong id="prog-course">0/6</strong></span>
       </div>
       <div class="sound-banner" id="sound-banner">
@@ -3783,6 +3829,29 @@ button:active { transform: scale(0.97); }
     }
   ]);
 
+  // v7: Coco OST "Remember Me" (lullaby ver.) — beginner C-key arrangement.
+  // Copyright-safe: section guide + chord progression only, NO lyrics.
+  SONGS.push({
+    id: "coco_rememberme",
+    title: "Remember Me (코코)",
+    meta: "영화 코코 OST · 자장가 버전 · 4/4 · 65 BPM · 카포 없음 (C키 입문 편곡)",
+    diff: "easy",
+    diffLabel: "입문",
+    bpm: 65,
+    patternId: "basic4",
+    sections: [
+      { label: "1절 A", note: "도입 — 조용히 속삭이듯", chords: ["C", "F_easy", "C", "E7"] },
+      { label: "1절 B", note: "1절 마무리 — 살짝 풀어 주며", chords: ["Am", "C7", "F_easy", "G"] },
+      { label: "2절 A", note: "2절 도입 — 조금 더 포근하게", chords: ["C", "F_easy", "C", "C7"] },
+      { label: "2절 B", note: "엔딩 — 천천히 여운 남기기", chords: ["F_easy", "Em", "Am", "Dm7", "G", "C"] }
+    ],
+    bars: ["C", "F_easy", "C", "E7", "Am", "C7", "F_easy", "G", "C", "F_easy", "C", "C7", "F_easy", "Em", "Am", "Dm7", "G", "C"],
+    rec: "느린 아르페지오 P-i-m-a (또는 P-i-m-i) · 부드러운 다운 스트로크 한 마디에 1번도 좋아요",
+    capo: "카포 없음 · C키 입문 편곡! 원곡 1절의 Fm은 손이 아픈 바레라 초보용 F*로 바꿨어요. (Fm 소리가 그리우면 F 바레 코드로 쳐 봐도 좋아요.)",
+    miniTab: true,
+    tip: "가사 없이 '1절 A → 1절 B → 2절 A → 2절 B' 구간으로 나눈 연습용 코드표예요. 65 BPM(55~72 BPM)으로 한 마디에 코드 하나씩, 자장가처럼 천천히 쳐 보세요. 아래 미니 TAB은 C 코드 아르페지오 한 마디 예시예요."
+  });
+
   // Recommended stroke & capo tip for the original 6 songs
   var SONG_EXTRAS = {
     nabiya: { rec: "4비트 기본 다운", capo: "카포 없이 원키 G 그대로! (카포 5프렛 + D-A 폼으로 쳐도 똑같아요)" },
@@ -4585,24 +4654,55 @@ button:active { transform: scale(0.97); }
         '<span class="badge ' + s.diff + '">' + s.diffLabel + '</span>';
       card.appendChild(head);
 
-      var bars = document.createElement("div");
-      bars.className = "bar-grid";
-      s.bars.forEach(function (cid, i) {
-        var c = CHORD_MAP[cid];
-        var cell = document.createElement("button");
-        cell.className = "bar-cell";
-        cell.innerHTML = '<span class="bar-num">' + (i + 1) + '마디</span>' +
-          '<span class="bar-chord">' + (c ? c.name : cid) + '</span>';
-        cell.addEventListener("click", function () {
-          playChord(cid, false, "down");
-          cell.classList.add("playing");
-          setTimeout(function () {
-            if (playingSongId !== s.id) cell.classList.remove("playing");
-          }, 420);
+      function appendBarGrid(target, chords) {
+        var bars = document.createElement("div");
+        bars.className = "bar-grid";
+        chords.forEach(function (cid, i) {
+          var c = CHORD_MAP[cid];
+          var cell = document.createElement("button");
+          cell.className = "bar-cell";
+          cell.innerHTML = '<span class="bar-num">' + (i + 1) + '마디</span>' +
+            '<span class="bar-chord">' + (c ? c.name : cid) + '</span>';
+          cell.addEventListener("click", function () {
+            playChord(cid, false, "down");
+            cell.classList.add("playing");
+            setTimeout(function () {
+              if (playingSongId !== s.id) cell.classList.remove("playing");
+            }, 420);
+          });
+          bars.appendChild(cell);
         });
-        bars.appendChild(cell);
-      });
-      card.appendChild(bars);
+        target.appendChild(bars);
+      }
+
+      if (s.sections && s.sections.length) {
+        s.sections.forEach(function (sec) {
+          var secWrap = document.createElement("div");
+          secWrap.className = "song-section";
+          var secHead = document.createElement("div");
+          secHead.className = "song-section-head";
+          secHead.innerHTML = '<span class="song-section-label">' + sec.label + '</span>' +
+            (sec.note ? '<span class="song-section-note">' + sec.note + '</span>' : '');
+          secWrap.appendChild(secHead);
+          appendBarGrid(secWrap, sec.chords);
+          card.appendChild(secWrap);
+        });
+      } else {
+        appendBarGrid(card, s.bars);
+      }
+
+      if (s.miniTab) {
+        var tabBox = document.createElement("div");
+        tabBox.className = "song-tab-box";
+        tabBox.innerHTML = '<div class="song-tab-title">한 마디 아르페지오 예시 — C 코드 (4/4 · 한 박에 한 줄씩)</div>' +
+          '<div class="song-tab-holder">' + buildRememberTabSVG() + '</div>' +
+          '<div class="song-tab-caption">5번 줄 3 → 4번 줄 2 → 3번 줄 0 → 2번 줄 1 · 엄지(P) → 검지(i) → 중지(m) → 약지(a) 순서로 65 BPM에 맞춰 천천히 뜯어요.</div>' +
+          '<button type="button" class="btn btn-primary btn-sm song-tab-btn" data-song-tab-btn>▶ 한 마디 소리로 듣기</button>';
+        tabBox.querySelector("[data-song-tab-btn]").addEventListener("click", function () {
+          playRememberTabDemo();
+        });
+        card.appendChild(tabBox);
+      }
 
       if (s.rec || s.capo) {
         var facts = document.createElement("div");
@@ -5626,6 +5726,82 @@ button:active { transform: scale(0.97); }
     tabDemoTimers.push(setTimeout(function () { setTabDemoCol(-1); }, Math.round(TAB_DEMO_NOTES.length * step * 1000) + 150));
   }
 
+  // ===== Songs: Remember Me mini arpeggio TAB (C chord, 4 beats · P-i-m-a) =====
+  var REMEMBER_TAB_NOTES = [
+    { str: 5, fret: 3, finger: "P", ko: "엄지" },
+    { str: 4, fret: 2, finger: "i", ko: "검지" },
+    { str: 3, fret: 0, finger: "m", ko: "중지" },
+    { str: 2, fret: 1, finger: "a", ko: "약지" }
+  ];
+  function buildRememberTabSVG() {
+    var w = 360, h = 198;
+    var left = 34, right = 348;
+    var top = 40, gap = 20;
+    var counts = ["1", "2", "3", "4"];
+    var names = ["e", "B", "G", "D", "A", "E"];
+    var firstX = 76, step = 78;
+    var p = ['<svg viewBox="0 0 ' + w + ' ' + h + '" id="song-tab-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C 코드 아르페지오 한 마디 타브 악보 예시">'];
+
+    // measure bar lines
+    p.push('<line x1="' + left + '" y1="22" x2="' + left + '" y2="150" stroke="var(--ink-3)" stroke-opacity="0.45" stroke-width="2"/>');
+    p.push('<line x1="' + right + '" y1="22" x2="' + right + '" y2="150" stroke="var(--ink-3)" stroke-opacity="0.45" stroke-width="1.5"/>');
+
+    // strings (top = 1st thin e, bottom = 6th thick E)
+    for (var i = 0; i < 6; i++) {
+      var y = top + i * gap;
+      p.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="' + (i >= 4 ? 1.8 : 1.1) + '"/>');
+      p.push('<text x="' + (left - 15) + '" y="' + (y + 4) + '" font-size="12" font-weight="700" fill="var(--ink-2)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + names[i] + '</text>');
+    }
+
+    for (var j = 0; j < REMEMBER_TAB_NOTES.length; j++) {
+      var n = REMEMBER_TAB_NOTES[j];
+      var cx = firstX + j * step;
+      var ny = top + (n.str - 1) * gap;
+      p.push('<g class="tab-demo-col" data-col="' + j + '">');
+      p.push('<rect x="' + (cx - 11) + '" y="' + (ny - 10) + '" width="22" height="20" rx="4" fill="var(--surface-2)"/>');
+      p.push('<text class="num" x="' + cx + '" y="' + (ny + 6) + '" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">' + n.fret + '</text>');
+      p.push('<circle class="cnt-bg" cx="' + cx + '" cy="166" r="13"/>');
+      p.push('<text class="cnt" x="' + cx + '" y="171" text-anchor="middle">' + counts[j] + '</text>');
+      p.push('<text x="' + cx + '" y="190" font-size="10" font-weight="700" fill="var(--ink-2)" text-anchor="middle">' + n.finger + ' ' + n.ko + '</text>');
+      p.push('</g>');
+    }
+
+    p.push('</svg>');
+    return p.join("");
+  }
+
+  var rememberTabTimers = [];
+  function setRememberTabCol(idx) {
+    var svg = document.getElementById("song-tab-svg");
+    if (!svg) return;
+    var cols = svg.querySelectorAll(".tab-demo-col");
+    for (var i = 0; i < cols.length; i++) {
+      cols[i].classList.toggle("on", i === idx);
+    }
+  }
+  function playRememberTabDemo() {
+    stopMetro();
+    stopArpDemo();
+    stopSongPlayer();
+    stopPlayAlong();
+    stopDrillCycle();
+    ensureAudio();
+    rememberTabTimers.forEach(function (t) { clearTimeout(t); });
+    rememberTabTimers = [];
+    var step = 0.75;
+    for (var i = 0; i < REMEMBER_TAB_NOTES.length; i++) {
+      var n = REMEMBER_TAB_NOTES[i];
+      var os = OPEN_STRINGS[6 - n.str];
+      if (!os) continue;
+      var freq = os.freq * Math.pow(2, n.fret / 12);
+      playPluck(freq, i * step, 0.34);
+      (function (idx) {
+        rememberTabTimers.push(setTimeout(function () { setRememberTabCol(idx); }, Math.round(idx * step * 1000)));
+      })(i);
+    }
+    rememberTabTimers.push(setTimeout(function () { setRememberTabCol(-1); }, Math.round(REMEMBER_TAB_NOTES.length * step * 1000) + 200));
+  }
+
   // Note / rest glyph icons for the music-theory table
   function noteIconSVG(kind) {
     var ink = "var(--ink)";
@@ -6585,7 +6761,8 @@ button:active { transform: scale(0.97); }
     { id: "gemcd", label: "G → Em → C → D", tag: "국민 진행", chords: ["G", "Em", "C", "D"] },
     { id: "cgamf", label: "C → G → Am → F*", tag: "팝 대표 진행", chords: ["C", "G", "Am", "F_easy"] },
     { id: "amfcg", label: "Am → F* → C → G", tag: "감성 발라드", chords: ["Am", "F_easy", "C", "G"] },
-    { id: "gdemc", label: "G → D → Em → C", tag: "밝은 어쿠스틱", chords: ["G", "D", "Em", "C"] }
+    { id: "gdemc", label: "G → D → Em → C", tag: "밝은 어쿠스틱", chords: ["G", "D", "Em", "C"] },
+    { id: "rememberme", label: "Remember Me (코코)", tag: "C키 자장가 · 65 BPM", chords: ["C", "F_easy", "C", "E7", "Am", "C7", "F_easy", "G"], bpm: 65 }
   ];
   var PA_BEATS = 4;
   var paProgId = "gemcd";
@@ -6767,6 +6944,8 @@ button:active { transform: scale(0.97); }
     paProgId = id;
     paBar = 0;
     paBeat = -1;
+    var pr = findPaProg(id);
+    if (pr && pr.bpm) setPaBpm(pr.bpm);
     renderPaPresets();
     renderPaStage();
   }
