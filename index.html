@@ -1603,7 +1603,7 @@ button:active { transform: scale(0.97); }
 
 /* TAB demo (playable one measure) */
 .tab-demo-col .num { fill: var(--ink); }
-.tab-demo-col .cnt { fill: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; }
+.tab-demo-col .cnt { fill: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; }
 .tab-demo-col .cnt-bg { fill: var(--accent); opacity: 0; }
 .tab-demo-col.on .num { fill: var(--accent); }
 .tab-demo-col.on .cnt { fill: var(--accent-ink); }
@@ -5043,7 +5043,7 @@ button:active { transform: scale(0.97); }
     for (var i = 0; i < 6; i++) {
       var y = top + i * gap;
       p.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="' + (i >= 4 ? 1.8 : 1.1) + '"/>');
-      p.push('<text x="' + (left - 14) + '" y="' + (y + 4) + '" font-size="11" font-weight="700" fill="var(--ink-2)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + names[i] + '</text>');
+      p.push('<text x="' + (left - 15) + '" y="' + (y + 4) + '" font-size="12" font-weight="700" fill="var(--ink-2)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + names[i] + '</text>');
     }
 
     // eighth-note beam and stems
@@ -5055,10 +5055,10 @@ button:active { transform: scale(0.97); }
       var ny = top + (n.str - 1) * gap;
       p.push('<g class="tab-demo-col" data-col="' + j + '">');
       p.push('<line x1="' + cx + '" y1="16" x2="' + cx + '" y2="28" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round"/>');
-      p.push('<rect x="' + (cx - 8) + '" y="' + (ny - 9.5) + '" width="16" height="17" rx="4" fill="var(--surface-2)"/>');
-      p.push('<text class="num" x="' + cx + '" y="' + (ny + 5) + '" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">' + n.fret + '</text>');
-      p.push('<circle class="cnt-bg" cx="' + cx + '" cy="168" r="11"/>');
-      p.push('<text class="cnt" x="' + cx + '" y="172" text-anchor="middle">' + (counts[j] === "&" ? "&amp;" : counts[j]) + '</text>');
+      p.push('<rect x="' + (cx - 10) + '" y="' + (ny - 10) + '" width="20" height="19" rx="4" fill="var(--surface-2)"/>');
+      p.push('<text class="num" x="' + cx + '" y="' + (ny + 5.5) + '" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">' + n.fret + '</text>');
+      p.push('<circle class="cnt-bg" cx="' + cx + '" cy="168" r="12.5"/>');
+      p.push('<text class="cnt" x="' + cx + '" y="173" text-anchor="middle">' + (counts[j] === "&" ? "&amp;" : counts[j]) + '</text>');
       p.push('</g>');
     }
 
@@ -5180,8 +5180,8 @@ button:active { transform: scale(0.97); }
     var p = ['<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C 코드표 읽는 법 예시: 6번 줄 ×, 3번 줄과 1번 줄 ○">'];
 
     // callouts
-    p.push('<text x="6" y="34" font-size="13" font-weight="700" fill="var(--accent)">× = 안 쳐요</text>');
-    p.push('<text x="354" y="34" font-size="13" font-weight="700" fill="var(--sage)" text-anchor="end">○ = 그대로 쳐요</text>');
+    p.push('<text x="6" y="34" font-size="14" font-weight="700" fill="var(--accent)">× = 안 쳐요</text>');
+    p.push('<text x="354" y="34" font-size="14" font-weight="700" fill="var(--sage)" text-anchor="end">○ = 그대로 쳐요</text>');
 
     // fret numbers on the left
     for (var f = 1; f <= frets; f++) {
@@ -5224,7 +5224,7 @@ button:active { transform: scale(0.97); }
       }
     }
 
-    p.push('<text x="' + ((left + right) / 2) + '" y="' + (h - 4) + '" font-size="11" fill="var(--ink-3)" text-anchor="middle">C 코드 예시 — 왼쪽 6번 줄(E) → 오른쪽 1번 줄(e)</text>');
+    p.push('<text x="' + ((left + right) / 2) + '" y="' + (h - 4) + '" font-size="12.5" fill="var(--ink-3)" text-anchor="middle">C 코드 예시 — 왼쪽 6번 줄(E) → 오른쪽 1번 줄(e)</text>');
     p.push('</svg>');
     return p.join("");
   }
