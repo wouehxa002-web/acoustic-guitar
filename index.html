@@ -5053,15 +5053,18 @@ button:active { transform: scale(0.97); }
 
   function handleMicError(err) {
     var name = (err && err.name) ? err.name : "";
+    var fallbackTip = micMode === "match"
+      ? "아래 ‘기준음 듣기’와 ‘쳤어요! 다음’ 버튼으로도 똑같이 연습할 수 있어요."
+      : "위의 기준음 버튼으로도 계속 조율할 수 있어요.";
     var msg;
     if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
-      msg = "마이크 권한이 막혀 있어요. 주소창 왼쪽의 사이트 설정에서 마이크를 '허용'으로 바꾼 뒤 다시 눌러 주세요. 위의 기준음 버튼으로도 계속 조율할 수 있어요.";
+      msg = "마이크 권한이 막혀 있어요. 주소창 왼쪽의 사이트 설정에서 마이크를 '허용'으로 바꾼 뒤 다시 눌러 주세요. " + fallbackTip;
     } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-      msg = "마이크를 찾지 못했어요. 마이크가 연결되어 있는지 확인해 주세요. 위의 기준음 버튼으로도 계속 조율할 수 있어요.";
+      msg = "마이크를 찾지 못했어요. 마이크가 연결되어 있는지 확인해 주세요. " + fallbackTip;
     } else if (name === "NotReadableError" || name === "TrackStartError") {
-      msg = "다른 앱이 마이크를 쓰고 있어요. 마이크를 쓰는 앱을 잠시 닫고 다시 눌러 주세요. 위의 기준음 버튼은 그대로 쓸 수 있어요.";
+      msg = "다른 앱이 마이크를 쓰고 있어요. 마이크를 쓰는 앱을 잠시 닫고 다시 눌러 주세요. " + fallbackTip;
     } else {
-      msg = "마이크를 켜지 못했어요. 실시간 마이크 튜닝은 Chrome에서 HTTPS 주소로 열 때 동작해요. 위의 기준음 버튼으로도 소리를 들으며 맞출 수 있어요.";
+      msg = "마이크를 켜지 못했어요. 실시간 마이크 기능은 Chrome에서 HTTPS 주소로 열 때 동작해요. " + fallbackTip;
     }
     showMicMsg(msg);
     if (micMode === "match") showMatchMsg(msg);
@@ -6411,6 +6414,11 @@ button:active { transform: scale(0.97); }
   function runCourseStep(st, stepEl) {
     ensureAudio();
     if (st.action === "match-low3" || st.action === "match-all6") {
+      stopPlayAlong();
+      stopMetro();
+      stopArpDemo();
+      stopSongPlayer();
+      stopDrillCycle();
       selectMatchSet(st.action === "match-low3" ? "low3" : "all6");
       var mc = document.getElementById("match-card");
       flashCard(mc);
@@ -6809,6 +6817,7 @@ button:active { transform: scale(0.97); }
   var matchLockUntil = 0;
   var matchComplete = false;
   var matchStreak = 0;
+  var matchGen = 0;
   var matchFlashTimer = null;
 
   var matchCardEl = document.getElementById("match-card");
@@ -6875,6 +6884,7 @@ button:active { transform: scale(0.97); }
   }
   function buildMatchQueue() {
     var set = findMatchSet(matchSetId);
+    matchGen++;
     if (set.strings) {
       matchQueue = set.strings.slice();
     } else {
@@ -7009,8 +7019,9 @@ button:active { transform: scale(0.97); }
       return;
     }
     setMatchFeedback("좋아요! ✓");
+    var gen = matchGen;
     setTimeout(function () {
-      if (matchComplete) return;
+      if (matchComplete || gen !== matchGen) return;
       matchPos++;
       if (!set.strings) {
         var prev = matchQueue[matchPos - 1];
@@ -7070,6 +7081,11 @@ button:active { transform: scale(0.97); }
         micState.targetIdx = currentMatchString();
         matchInTuneSince = 0;
         matchLockUntil = 0;
+        stopPlayAlong();
+        stopMetro();
+        stopArpDemo();
+        stopSongPlayer();
+        stopDrillCycle();
         startMicTuner();
       });
     }
