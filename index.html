@@ -1657,6 +1657,64 @@ button:active { transform: scale(0.97); }
 .tab-demo-col.on .cnt-bg { opacity: 1; }
 .tab-demo-btn { margin-top: 2px; }
 
+/* Real fingerstyle TAB anatomy card */
+.real-tab-example { padding: 8px 4px 8px; }
+.real-tab-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.real-tab-order {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 2px 0 4px;
+}
+.real-tab-beat {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.real-tab-beat strong { color: var(--ink); }
+.real-tab-beat-no {
+  flex: 0 0 auto;
+  min-width: 36px;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rosewood);
+  background: var(--surface-wood);
+  border-radius: 6px;
+  padding: 1px 6px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+  .real-tab-beat-no { color: #F5ECE0; }
+}
+.real-tab-col .cnt { font-size: 12px; }
+.real-tab-col.rt-beat .cnt { fill: var(--ink-2); }
+.real-tab-col.rt-e .cnt { font-size: 9.5px; }
+.real-tab-col.single .num { fill: var(--sage); }
+.real-tab-col.on .num { fill: var(--accent); }
+.real-tab-col.single.on .num { fill: var(--accent); }
+.real-tab-col.on .cnt { fill: var(--accent-ink); }
+
 /* Score reading guide (악보 보는 법) */
 .score-lead {
   margin: 0 0 12px;
@@ -5726,6 +5784,143 @@ button:active { transform: scale(0.97); }
     tabDemoTimers.push(setTimeout(function () { setTabDemoCol(-1); }, Math.round(TAB_DEMO_NOTES.length * step * 1000) + 150));
   }
 
+  // ===== Encyclopedia: real-world fingerstyle TAB anatomy (generic DM9 measure, Capo 2) =====
+  // One 4/4 measure written on a 16th-note grid: stacked notes together + thumb bass + 16th syncopation.
+  var REAL_TAB_EVENTS = [
+    { s: 0,  notes: [[4, 0], [3, 2], [2, 2], [1, 0]], dur: "8" },
+    { s: 2,  notes: [[3, 2], [2, 2], [1, 0]], dur: "8" },
+    { s: 4,  notes: [[4, 0]], dur: "16" },
+    { s: 5,  notes: [[3, 2], [2, 2], [1, 0]], dur: "16" },
+    { s: 6,  notes: [[4, 0], [3, 2], [2, 2], [1, 0]], dur: "8" },
+    { s: 8,  notes: [[3, 2], [2, 2], [1, 0]], dur: "8" },
+    { s: 10, notes: [[4, 0]], dur: "8" },
+    { s: 12, notes: [[3, 2], [2, 2], [1, 0]], dur: "8" },
+    { s: 14, notes: [[4, 0], [3, 2], [2, 2], [1, 0]], dur: "8" }
+  ];
+  var REAL_TAB_CAPO = 2;
+  var REAL_TAB_BPM = 89;
+  var REAL_TAB_COUNTS = { 0: "1", 2: "&", 4: "2", 5: "e", 6: "&", 8: "3", 10: "&", 12: "4", 14: "&" };
+
+  function buildRealTabSVG() {
+    var w = 340, h = 236;
+    var left = 46, right = 332, top = 74, gap = 17;
+    var x0 = 56, dx = 17.5;
+    var beamY = 196, beam2Y = 189, stemBottom = 198;
+    var names = ["e", "B", "G", "D", "A", "E"];
+    var yBot = top + 5 * gap;
+    function colX(s) { return x0 + s * dx; }
+    function colY(str) { return top + (str - 1) * gap; }
+    var p = ['<svg viewBox="0 0 ' + w + ' ' + h + '" id="real-tab-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="실전 핑거스타일 타브 악보 해부 예시: 카포 2프렛, DM9 한 마디">'];
+
+    function badge(cx, cy, n) {
+      p.push('<circle cx="' + cx + '" cy="' + cy + '" r="8.5" fill="var(--accent)"/>');
+      p.push('<text x="' + cx + '" y="' + (cy + 4) + '" font-size="11" font-weight="700" fill="var(--accent-ink)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + n + '</text>');
+    }
+
+    // Header: standard tuning + tempo (1) / capo (2) / chord, slash chord badge, 4/4 (3)
+    badge(13, 21, "1");
+    p.push('<text x="26" y="14" font-size="9.5" fill="var(--ink-2)" font-family="JetBrains Mono, monospace">Standard tuning</text>');
+    p.push('<text x="26" y="31" font-size="12" font-weight="700" fill="var(--ink)">♩ = 89</text>');
+    p.push('<text x="96" y="31" font-size="12" font-weight="700" fill="var(--accent)">Capo. fret 2</text>');
+    badge(181, 24, "2");
+    badge(200, 10, "3");
+    p.push('<text x="212" y="15" font-size="13.5" font-weight="700" fill="var(--ink)" font-family="JetBrains Mono, monospace">DM9</text>');
+    p.push('<rect x="241" y="1" width="30" height="18" rx="5" fill="var(--accent-soft)"/>');
+    p.push('<text x="256" y="14" font-size="10.5" font-weight="700" fill="var(--accent)" text-anchor="middle" font-family="JetBrains Mono, monospace">C/D</text>');
+    p.push('<rect x="276" y="1" width="25" height="18" rx="5" fill="var(--surface-wood)"/>');
+    p.push('<text x="288.5" y="14" font-size="9.5" font-weight="700" fill="var(--rosewood)" text-anchor="middle" font-family="JetBrains Mono, monospace">4/4</text>');
+
+    // Measure number + callout 4 above the first stacked chord
+    p.push('<text x="39" y="51" font-size="9" font-weight="700" fill="var(--ink-3)" text-anchor="middle" font-family="JetBrains Mono, monospace">1</text>');
+    badge(x0, 55, "4");
+    p.push('<line x1="' + x0 + '" y1="63.5" x2="' + x0 + '" y2="70" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>');
+
+    // Measure bar lines
+    p.push('<line x1="' + left + '" y1="56" x2="' + left + '" y2="170" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="2"/>');
+    p.push('<line x1="' + right + '" y1="56" x2="' + right + '" y2="170" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="1.5"/>');
+
+    // Strings (top = 1st thin e, bottom = 6th thick E) + names
+    for (var i = 0; i < 6; i++) {
+      var y = top + i * gap;
+      p.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="var(--ink-3)" stroke-opacity="0.5" stroke-width="' + (i >= 4 ? 1.8 : 1.1) + '"/>');
+      p.push('<text x="14" y="' + (y + 4) + '" font-size="11" font-weight="700" fill="var(--ink-2)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + names[i] + '</text>');
+    }
+
+    // Rhythm beams under the staff (single beam = 8th, extra short beam = 16th)
+    function beam(xa, xb, y) {
+      p.push('<rect x="' + (xa - 1.5) + '" y="' + (y - 1.75) + '" width="' + (xb - xa + 3) + '" height="3.5" rx="1.2" fill="var(--ink-2)"/>');
+    }
+    beam(colX(0), colX(2), beamY);
+    beam(colX(4), colX(6), beamY);
+    beam(colX(8), colX(10), beamY);
+    beam(colX(12), colX(14), beamY);
+    beam(colX(4), colX(5), beam2Y);
+
+    // Callout 5 beside the rhythm beams
+    badge(26, 196, "5");
+    p.push('<line x1="34.5" y1="196" x2="52" y2="196" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>');
+
+    // Events: stems, fret numbers, rhythm count
+    for (var j = 0; j < REAL_TAB_EVENTS.length; j++) {
+      var ev = REAL_TAB_EVENTS[j];
+      var cx = colX(ev.s);
+      var single = ev.notes.length === 1;
+      var cnt = REAL_TAB_COUNTS[ev.s];
+      var isBeat = cnt !== "&";
+      var isE = cnt === "e";
+      p.push('<g class="tab-demo-col real-tab-col' + (single ? ' single' : '') + (isBeat ? ' rt-beat' : '') + (isE ? ' rt-e' : '') + '" data-col="' + j + '">');
+      p.push('<line x1="' + cx + '" y1="' + (yBot + 1) + '" x2="' + cx + '" y2="' + stemBottom + '" stroke="var(--ink-2)" stroke-width="1.5" stroke-linecap="round"/>');
+      for (var k = 0; k < ev.notes.length; k++) {
+        var str = ev.notes[k][0], fret = ev.notes[k][1];
+        var ny = colY(str);
+        p.push('<rect x="' + (cx - 7) + '" y="' + (ny - 8) + '" width="14" height="16" rx="3.5" fill="var(--surface-2)"/>');
+        p.push('<text class="num" x="' + cx + '" y="' + (ny + 4.5) + '" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle" font-family="JetBrains Mono, monospace">' + fret + '</text>');
+      }
+      p.push('<circle class="cnt-bg" cx="' + cx + '" cy="220" r="11"/>');
+      p.push('<text class="cnt" x="' + cx + '" y="224" text-anchor="middle">' + (cnt === "&" ? "&amp;" : cnt) + '</text>');
+      p.push('</g>');
+    }
+
+    p.push('</svg>');
+    return p.join("");
+  }
+
+  var realTabTimers = [];
+  function setRealTabCol(idx) {
+    var svg = document.getElementById("real-tab-svg");
+    if (!svg) return;
+    var cols = svg.querySelectorAll(".real-tab-col");
+    for (var i = 0; i < cols.length; i++) {
+      cols[i].classList.toggle("on", i === idx);
+    }
+  }
+  function playRealTabDemo() {
+    realTabTimers.forEach(function (t) { clearTimeout(t); });
+    realTabTimers = [];
+    ensureAudio();
+    var beat = 60 / REAL_TAB_BPM; // ♩ = 89
+    var sixteenth = beat / 4;
+    for (var i = 0; i < REAL_TAB_EVENTS.length; i++) {
+      var ev = REAL_TAB_EVENTS[i];
+      var when = ev.s * sixteenth;
+      // Capo on fret 2: written frets are counted from the capo, so every note sounds 2 semitones higher.
+      for (var k = 0; k < ev.notes.length; k++) {
+        var str = ev.notes[k][0], fret = ev.notes[k][1];
+        var os = OPEN_STRINGS[6 - str];
+        if (!os) continue;
+        var freq = os.freq * Math.pow(2, (fret + REAL_TAB_CAPO) / 12);
+        var roll = ev.notes.length > 1 ? k * 0.012 : 0; // lowest string first, near-simultaneous
+        var vol = ev.notes.length > 1 ? (ev.notes.length >= 4 ? 0.2 : 0.24) : 0.3;
+        playPluck(freq, when + roll, vol);
+      }
+      (function (idx, ms) {
+        realTabTimers.push(setTimeout(function () { setRealTabCol(idx); }, Math.round(ms * 1000)));
+      })(i, when);
+    }
+    var totalMs = Math.round(REAL_TAB_EVENTS[REAL_TAB_EVENTS.length - 1].s * sixteenth * 1000) + Math.round(beat * 1000);
+    realTabTimers.push(setTimeout(function () { setRealTabCol(-1); }, totalMs));
+  }
+
   // ===== Songs: Remember Me mini arpeggio TAB (C chord, 4 beats · P-i-m-a) =====
   var REMEMBER_TAB_NOTES = [
     { str: 5, fret: 3, finger: "P", ko: "엄지" },
@@ -6048,6 +6243,31 @@ button:active { transform: scale(0.97); }
         '<div class="score-example">' + buildTabDemoSVG() + '</div>' +
         '<div class="score-caption" style="margin:-2px 0 10px;">5번 줄 3프렛(C)부터 4 → 3 → 2 → 1번 줄로 하나씩 올라갔다가 다시 내려와요. 8분음표 8개 = 4박 한 마디예요.</div>' +
         '<button type="button" class="btn btn-primary btn-sm tab-demo-btn" data-tab-demo>▶ 이 한 마디 소리로 듣기</button>'
+    },
+    {
+      title: "실전 핑거스타일 TAB 해부",
+      sub: "카포 · 동시 뜯기 · 박자 기둥",
+      sym: "Capo 2",
+      body:
+        '<div class="score-example real-tab-example">' + buildRealTabSVG() + '</div>' +
+        '<div class="score-caption" style="margin:-2px 0 10px;">실전 핑거스타일 악보에 자주 나오는 표기만 모은 <strong>가상의 한 마디 예시</strong>예요. 그림 속 번호 <strong>①~⑤</strong>를 아래 설명과 하나씩 맞춰 보세요.</div>' +
+        '<button type="button" class="btn btn-primary btn-sm tab-demo-btn" data-real-tab-demo>▶ 이 한 마디 소리로 듣기 (♩ = 89)</button>' +
+        '<div class="score-caption" style="margin:4px 0 12px;"><strong>카포 2프렛</strong> 기준이라 숫자를 적힌 그대로 잡아도 소리는 2반음 높게 나요.</div>' +
+        '<div class="score-sym-list">' +
+          '<div class="score-sym-row"><span class="real-tab-num">1</span><span class="score-sym-desc"><strong>Standard tuning · ♩ = 89</strong> — <code>Standard tuning</code>은 <strong>기본 표준 튜닝</strong>(6번 줄부터 <code>E·A·D·G·B·e</code>)으로 맞추라는 표시예요. <code>♩ = 89</code>는 1분에 1박(4분음표)이 89개라는 뜻! 메트로놈을 <strong>89</strong>에 맞추고 1박마다 ‘톡’ 소리에 맞춰 쳐요. (리듬 탭 메트로놈 슬라이더로도 맞출 수 있어요.)</span></div>' +
+          '<div class="score-sym-row"><span class="real-tab-num">2</span><span class="score-sym-desc"><strong>Capo. fret 2</strong> — 카포를 <strong>2번 프렛</strong>에 끼우라는 표시예요. 카포가 <strong>새 너트(0번 프렛)</strong>가 돼서, 악보 숫자는 <strong>카포 다음 칸부터 1, 2, 3…</strong>으로 세요. <code>0</code>은 왼손으로 누르지 않고 카포가 눌러 주는 줄이에요.</span></div>' +
+          '<div class="score-sym-row"><span class="real-tab-num">3</span><span class="score-sym-desc"><strong>마디 위 코드 · 슬래시 코드</strong> — <code>DM9</code>는 그 마디 동안 왼손으로 잡아 둘 <strong>코드 모양</strong>(D 메이저 나인)이에요. <code>C/D</code>처럼 가운데 <code>/</code>가 있으면 <strong>앞(C)은 왼손 코드, 뒤(D)는 가장 낮은 베이스음</strong>! C 코드를 잡고 <strong>4번 줄 D</strong>를 베이스로 깔아요. 코드 이름이 바뀌는 마디에서 왼손 모양도 바꿔 잡아요.</span></div>' +
+          '<div class="score-sym-row"><span class="real-tab-num">4</span><span class="score-sym-desc"><strong>세로로 쌓인 숫자 = 동시에!</strong> — <code>0-2-2-0</code>(1번 줄 0 · 2번 줄 2 · 3번 줄 2 · 4번 줄 0)처럼 세로로 쌓이면 <strong>그 줄들을 한 번에 함께</strong> 뜯어요. <code>0-2-2</code>는 1·2·3번 줄만 셋이 함께. <strong>혼자 찍힌 <code>0</code>(4번 줄, 초록색)</strong>은 엄지(P)로 <strong>4번 줄 하나만 ‘톡’</strong> — 이 베이스가 마디를 떠받쳐요.</span></div>' +
+          '<div class="score-sym-row"><span class="real-tab-num">5</span><span class="score-sym-desc"><strong>아래쪽 기둥(보)으로 리듬 읽기</strong> — 숫자 아래 검은 <strong>세로기둥</strong>을 <strong>가로줄 1개</strong>가 묶으면 <strong>8분음표 = 반 박</strong>, <strong>짧은 가로줄이 하나 더</strong> 있으면 <strong>16분음표 = ¼박</strong>이에요. 16분음표는 정박 사이를 통통 튀게 채우는 <strong>‘따-앙 딱’</strong> 엇박 리듬이에요.</span></div>' +
+        '</div>' +
+        '<div class="score-subhead">한 마디(4/4) 읽는 순서 — ♩ = 89</div>' +
+        '<div class="real-tab-order">' +
+          '<div class="real-tab-beat"><span class="real-tab-beat-no">1박</span><span><strong>1</strong> 1·2·3·4번 같이 → <strong>&amp;</strong> 1·2·3번 같이</span></div>' +
+          '<div class="real-tab-beat"><span class="real-tab-beat-no">2박</span><span><strong>2</strong> 4번 엄지(따) → <strong>e</strong> 1·2·3번 같이(앙) → <strong>&amp;</strong> 1·2·3·4번 같이(딱)</span></div>' +
+          '<div class="real-tab-beat"><span class="real-tab-beat-no">3박</span><span><strong>3</strong> 1·2·3번 같이 → <strong>&amp;</strong> 4번 엄지</span></div>' +
+          '<div class="real-tab-beat"><span class="real-tab-beat-no">4박</span><span><strong>4</strong> 1·2·3번 같이 → <strong>&amp;</strong> 1·2·3·4번 같이</span></div>' +
+        '</div>' +
+        '<div class="acc-tip"><strong>읽는 순서 정리</strong> ① 튜닝·템포 확인 → ② 카포 위치 확인 → ③ 마디 위 코드 잡기 → ④ 세로로 쌓이면 함께, 혼자면 엄지로 → ⑤ 아래 기둥으로 박자 세며 천천히. 이 다섯 가지만 익히면 실전 핑거스타일 악보가 읽혀요!</div>'
     },
     {
       title: "오선보 박자 · 음표 · 쉼표",
@@ -7312,6 +7532,7 @@ button:active { transform: scale(0.97); }
       var t = e.target;
       while (t && t !== scoreListEl) {
         if (t.getAttribute && t.getAttribute("data-tab-demo") !== null) { playTabDemo(); return; }
+        if (t.getAttribute && t.getAttribute("data-real-tab-demo") !== null) { playRealTabDemo(); return; }
         t = t.parentNode;
       }
     });
